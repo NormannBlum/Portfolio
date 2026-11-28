@@ -1,0 +1,126 @@
+@use "sass:math";
+@use "mixins" as *;
+@use "variables" as *;
+
+/// Width of the arrow's viewBox in user units (`viewBox="40 38 160 160"`).
+$arrow-viewbox-size: 160;
+
+/// On-screen stroke thickness of the arrows. Matches the 4px borders used by the
+/// skills box, the about-me frame and the contact form.
+$arrow-stroke-px: 4;
+
+/// Arrow width per breakpoint. The width changes in steps instead of fluidly so
+/// the stroke can be converted to an exact on-screen thickness for every step.
+$arrow-widths: (
+  default: 165px,
+  $bp-desktop: 130px,
+  $bp-tablet: 100px,
+  $bp-mobile-sm: 80px,
+);
+
+/// Converts the wanted on-screen stroke into viewBox user units for an arrow of
+/// the given rendered width.
+///
+/// @param {Length} $width - Rendered width of the SVG.
+/// @return {Number} Stroke width in user units.
+@function arrowStroke($width) {
+  @return math.div($arrow-stroke-px * $arrow-viewbox-size, math.div($width, 1px));
+}
+
+/// Sets width and stroke of the arrow for one size step.
+@mixin arrowSize($width) {
+  .arrow {
+    width: $width;
+  }
+
+  .arrow-line,
+  .arrow-head {
+    stroke-width: arrowStroke($width);
+  }
+}
+
+/// Layout frame shared by the decorative section arrows.
+///
+/// `min-height` deliberately avoids `vh`, because that unit jumps around on
+/// mobile whenever the browser chrome slides in and out.
+///
+/// @param {String} $align - Cross-axis alignment, `flex-start` or `flex-end`.
+@mixin arrowFrame($align) {
+  @include dFlex($ai: $align, $jc: center, $fd: column);
+  padding: 0 clamp(1.5rem, 6vw, 4rem);
+  min-height: clamp(120px, 18vw, 220px);
+  max-width: 1440px;
+  margin: 0 auto;
+
+  // The viewBox is cropped tightly around the drawing, so this width is the
+  // width the arrow actually occupies on screen.
+  .arrow {
+    display: block;
+    height: auto;
+  }
+
+  @each $breakpoint, $width in $arrow-widths {
+    @if $breakpoint == default {
+      @include arrowSize($width);
+    } @else {
+      @media (max-width: $breakpoint) {
+        @include arrowSize($width);
+      }
+    }
+  }
+}
+
+/// Draw-in animation for the inline SVG arrows.
+///
+/// Both paths must carry `pathLength="1"`, which makes the browser normalise the
+/// path length. The dash metrics therefore work without measuring the geometry
+/// in JavaScript.
+///
+/// `stroke-width` is set by `arrowFrame()` in user units, converted per size
+/// step so the line always renders at `$arrow-stroke-px`. Do NOT use
+/// `vector-effect: non-scaling-stroke` for that instead — combined with
+/// `pathLength` it makes Chrome mis-compute the dash geometry and leaves stray
+/// marks on the not-yet-drawn arrow.
+///
+/// The stroke is only drawn once the host element carries `is-visible`, which
+/// `ScrollRevealDirective` applies when the arrow scrolls into view.
+///
+/// @param {Number} $line-duration - Duration of the diagonal shaft.
+/// @param {Number} $head-duration - Duration of the arrow head.
+/// @param {Number} $head-delay - Delay before the head starts, so it forms while
+///   the shaft is still finishing.
+@mixin arrowDraw($line-duration: 0.9s, $head-duration: 0.45s, $head-delay: 0.7s) {
+  .arrow-line,
+  .arrow-head {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: butt;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .arrow-line {
+    transition: stroke-dashoffset $line-duration cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .arrow-head {
+    transition: stroke-dashoffset $head-duration ease-out $head-delay;
+  }
+
+  &.is-visible {
+    .arrow-line,
+    .arrow-head {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  // Safety net: even if the directive never runs, the arrow stays fully drawn
+  // for visitors who asked the system to reduce motion.
+  @media (prefers-reduced-motion: reduce) {
+    .arrow-line,
+    .arrow-head {
+      transition: none;
+      stroke-dashoffset: 0;
+    }
+  }
+}
