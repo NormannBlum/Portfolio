@@ -1,0 +1,18 @@
+# Apache config for the Angular single-page app.
+#
+# Angular renders every page (/policy, /legalnotice, ...) from index.html.
+# Without this fallback, opening or reloading such a URL directly returns 404,
+# because Apache looks for a real file with that name.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Serve existing files and folders directly (assets, sendMail.php, ...).
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Everything else is an Angular route.
+  RewriteRule ^ index.html [L]
+</IfModule>
