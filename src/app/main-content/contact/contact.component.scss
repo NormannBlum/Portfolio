@@ -189,3 +189,13 @@ button[type="submit"]:disabled {
     opacity: 0;
   }
 }
+
+// Honeypot field for spam bots. Moved off-screen instead of `display: none`,
+// because some bots skip fields that are hidden that way.
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

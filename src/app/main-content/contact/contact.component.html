@@ -69,6 +69,19 @@
       </p>
       }
 
+      <!-- Honeypot against spam bots: invisible to people and screen readers. -->
+      <div class="hp-field" aria-hidden="true">
+        <label for="website">Website</label>
+        <input
+          [(ngModel)]="contactData.website"
+          type="text"
+          id="website"
+          name="website"
+          tabindex="-1"
+          autocomplete="off"
+        />
+      </div>
+
       <div class="privacy-checkbox">
         <input
           type="checkbox"
