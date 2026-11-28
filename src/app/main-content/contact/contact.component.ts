@@ -51,12 +51,9 @@ export class ContactComponent {
     email: '',
     message: '',
     privacy: false,
+    /** Honeypot field. It is hidden from people, so only bots fill it in. */
+    website: '',
   };
-
-  /**
-   * If true, a fake "mail sent" scenario is triggered for testing.
-   */
-  mailTest = false;
 
   /**
    * Controls visibility of the success message after form submission.
@@ -81,28 +78,31 @@ export class ContactComponent {
     body: (payload: any) => JSON.stringify(payload),
 
     /**
-     * HTTP options including headers.
+     * HTTP options. `text/plain` keeps the request a "simple" CORS request
+     * without a preflight; the endpoint answers with plain text.
      */
     options: {
-      headers: {
-        'Content-Type': 'text/plain',
-        responseType: 'text',
-      },
+      headers: { 'Content-Type': 'text/plain' },
+      responseType: 'text' as const,
     },
   };
 
   /**
    * Handles form submission.
    *
-   * Sends the contact form data to the configured mail endpoint.
-   * Shows a success message if the request succeeds or if `mailTest` is enabled.
+   * Sends the contact form data to the configured mail endpoint and shows a
+   * success message if the request succeeds.
    *
    * @param ngForm Reference to the Angular `NgForm` object.
    */
   onSubmit(ngForm: NgForm) {
     if (ngForm.submitted && ngForm.form.valid) {
       this.http
-        .post(this.post.endPoint, this.post.body(this.contactData))
+        .post(
+          this.post.endPoint,
+          this.post.body(this.contactData),
+          this.post.options
+        )
         .subscribe({
           next: (response) => {
             this.showSuccessMessage = true;
@@ -117,14 +117,6 @@ export class ContactComponent {
             console.error(error);
           },
         });
-    } else if (ngForm.submitted && ngForm.form.valid && this.mailTest) {
-      this.showSuccessMessage = true;
-
-      setTimeout(() => {
-        this.showSuccessMessage = false;
-      }, 3000);
-
-      ngForm.resetForm();
     }
   }
 }
