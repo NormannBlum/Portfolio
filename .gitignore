@@ -44,3 +44,6 @@ Thumbs.db
 # Spec-Kit: ignore Markdown-Dateien unter /speckit
 /speckit/**/*.md
 speckit
+
+# Generated TypeDoc output (npm run docs)
+/docs
