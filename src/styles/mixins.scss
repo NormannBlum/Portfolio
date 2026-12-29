@@ -1,6 +1,30 @@
+@use "variables" as *;
+
 @mixin dFlex($fd: row, $jc: center, $ai: center) {
   display: flex;
   flex-direction: $fd;
   justify-content: $jc;
   align-items: $ai;
+}
+
+/// Horizontal page padding for full-width elements. On wide screens it grows so
+/// that the content stays within `$page-max-width`.
+@mixin pageGutter {
+  padding-inline: max(4rem, calc((100% - #{$page-max-width}) / 2 + 4rem));
+
+  @media (max-width: $bp-desktop) {
+    padding-inline: 2rem;
+  }
+
+  @media (max-width: $bp-tablet) {
+    padding-inline: 1rem;
+  }
+}
+
+/// Styles for low screens in landscape: phones on their side, and desktop
+/// browsers at 200 % zoom.
+@mixin lowLandscape {
+  @media (orientation: landscape) and (max-height: $bp-low-height) {
+    @content;
+  }
 }
