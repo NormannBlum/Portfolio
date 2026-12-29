@@ -24,9 +24,10 @@
     calc(var(--radius) - var(--y, 0px) + $dot-offset);
   mask-image: radial-gradient(circle closest-side, black, transparent);
   opacity: 0;
-  transition: opacity 0.3s $ease-out;
+  transition: opacity 0.9s ease-in-out;
 
   &.is-visible {
     opacity: 1;
+    transition: opacity 0.3s $ease-out;
   }
 }

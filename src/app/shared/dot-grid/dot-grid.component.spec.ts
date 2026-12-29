@@ -12,7 +12,11 @@ describe('DotGridComponent', () => {
     fixture.detectChanges();
     return {
       fixture,
-      glow: fixture.nativeElement.querySelector('.glow') as HTMLElement,
+      glow: fixture.nativeElement.querySelector('.glow:last-child') as HTMLElement,
+      fading: () =>
+        [...fixture.nativeElement.querySelectorAll('.glow:not(:last-child)')].filter(
+          (copy: HTMLElement) => copy.getAnimations().length > 0
+        ).length,
     };
   }
 
@@ -34,6 +38,17 @@ describe('DotGridComponent', () => {
     expect(glow).toHaveClass('is-visible');
     expect(glow.style.getPropertyValue('--x')).toBe('50px');
     expect(glow.style.getPropertyValue('--y')).toBe('70px');
+  });
+
+  it('leaves a copy behind that fades out', async () => {
+    matches = true;
+    const { fading } = create();
+    expect(fading()).toBe(0);
+
+    movePointer();
+    await nextFrame();
+
+    expect(fading()).toBe(1);
   });
 
   it('ignores fingers on a touchscreen', () => {

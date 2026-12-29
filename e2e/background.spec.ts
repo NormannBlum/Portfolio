@@ -3,9 +3,12 @@ import { expect, test } from './fixtures';
 
 const DOT_SPACING = 100;
 
+/** The element at the pointer. The others are fading copies of it. */
+const glow = (page: Page) => page.locator('.glow').last();
+
 /** How far the green dots are off the page grid, in pixels. */
 function gridOffset(page: Page) {
-  return page.locator('.glow').evaluate((glow, spacing) => {
+  return glow(page).evaluate((glow, spacing) => {
     const { left, top } = glow.getBoundingClientRect();
     const [x, y] = getComputedStyle(glow).backgroundPosition.split(' ').map(parseFloat);
     const offset = (value: number) => {
@@ -21,7 +24,7 @@ function gridOffset(page: Page) {
 
 /** Distance between the center of the glow and a point in the window. */
 function distanceTo(page: Page, x: number, y: number) {
-  return page.locator('.glow').evaluate(
+  return glow(page).evaluate(
     (glow, point) => {
       const { left, top, width, height } = glow.getBoundingClientRect();
       return Math.hypot(left + width / 2 - point.x, top + height / 2 - point.y);
@@ -54,12 +57,11 @@ test('the first row of dots starts right below the header', async ({ page }) => 
 test('green dots follow the mouse and stay on the grid', async ({ page }) => {
   await page.goto('/');
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
-  const glow = page.locator('.glow');
-  await expect(glow).toHaveCSS('opacity', '0');
+  await expect(glow(page)).toHaveCSS('opacity', '0');
 
   for (const [x, y] of [[100, 200], [333, 411], [1279, 719]]) {
     await page.mouse.move(x, y);
-    await expect(glow).toHaveCSS('opacity', '1');
+    await expect(glow(page)).toHaveCSS('opacity', '1');
     await expect.poll(() => distanceTo(page, x, y)).toBeLessThanOrEqual(1);
     expect(await gridOffset(page)).toBeLessThan(0.1);
   }
@@ -78,5 +80,24 @@ test('there is no mouse effect with reduced motion', async ({ page }) => {
   await page.goto('/');
   await page.mouse.move(300, 300);
   await page.mouse.move(400, 400);
-  await expect(page.locator('.glow')).not.toHaveClass(/is-visible/);
+  await expect(glow(page)).not.toHaveClass(/is-visible/);
+});
+
+test('dots keep glowing for a moment after the mouse has moved on', async ({ page }) => {
+  await page.goto('/');
+  await page.mouse.move(200, 300);
+  await page.mouse.move(210, 300);
+  await expect(glow(page)).toHaveCSS('opacity', '1');
+  await page.mouse.move(1100, 600);
+
+  const copies = () =>
+    page.locator('.glow:not(:last-child)').evaluateAll((elements) =>
+      elements.map((element) => ({
+        left: element.getBoundingClientRect().left,
+        opacity: Number(getComputedStyle(element).opacity),
+      }))
+    );
+  // At least one copy is still visible near the old position, then all are gone.
+  expect((await copies()).some(({ left, opacity }) => left < 0 && opacity > 0)).toBe(true);
+  await expect.poll(async () => (await copies()).every(({ opacity }) => opacity === 0)).toBe(true);
 });
