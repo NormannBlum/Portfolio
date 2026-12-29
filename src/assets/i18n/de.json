@@ -1,4 +1,8 @@
 {
+  "meta": {
+    "description": "Normann Blum, Frontend-Entwickler aus Essen. Ausgewählte Projekte mit Angular, TypeScript und JavaScript."
+  },
+
   "header-component-links": {
     "aboutme": "Über mich",
     "mySkills": "Meine Skills",
@@ -156,6 +160,11 @@
           "text1": "Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.",
           "text2": "Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit der Erfüllung eines Vertrags zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist. In allen übrigen Fällen beruht die Verarbeitung auf unserem berechtigten Interesse an der effektiven Bearbeitung der an uns gerichteten Anfragen (Art. 6 Abs. 1 lit. f DSGVO) oder auf Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) sofern diese abgefragt wurde; die Einwilligung ist jederzeit widerrufbar.",
           "text3": "Die von Ihnen im Kontaktformular eingegebenen Daten verbleiben bei uns, bis Sie uns zur Löschung auffordern, Ihre Einwilligung zur Speicherung widerrufen oder der Zweck für die Datenspeicherung entfällt (z. B. nach abgeschlossener Bearbeitung Ihrer Anfrage). Zwingende gesetzliche Bestimmungen – insbesondere Aufbewahrungsfristen – bleiben unberührt."
+        },
+        "language": {
+          "title": "Speicherung der Sprachauswahl",
+          "text1": "Wenn Sie auf dieser Website eine Sprache auswählen, wird diese Einstellung im lokalen Speicher Ihres Browsers (localStorage) abgelegt, damit die Website beim nächsten Besuch in der gewählten Sprache erscheint. Die Einstellung wird nicht an uns übertragen. Sie bleibt gespeichert, bis Sie die Websitedaten in Ihrem Browser löschen.",
+          "text2": "Die Speicherung ist erforderlich, um die von Ihnen ausdrücklich gewünschte Funktion bereitzustellen, und erfolgt auf Grundlage von § 25 Abs. 2 Nr. 2 TDDDG."
         },
         "email_phone": {
           "title": "Anfrage per E-Mail, Telefon oder Telefax",

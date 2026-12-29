@@ -1,4 +1,8 @@
 {
+  "meta": {
+    "description": "Normann Blum, frontend developer from Essen, Germany. Selected projects built with Angular, TypeScript and JavaScript."
+  },
+
   "header-component-links": {
     "aboutme": "About me",
     "mySkills": "My skills",
@@ -154,6 +158,11 @@
           "text1": "If you send us inquiries via the contact form, your information from the inquiry form, including the contact data you provided there, will be stored by us for the purpose of processing the inquiry and in case of follow-up questions. We do not pass on this data without your consent.",
           "text2": "The processing of this data is based on Art. 6 para. 1 lit. b GDPR if your request is related to the performance of a contract or is necessary to carry out pre-contractual measures. In all other cases, processing is based on our legitimate interest in the effective processing of the inquiries addressed to us (Art. 6 para. 1 lit. f GDPR) or on your consent (Art. 6 para. 1 lit. a GDPR) if it has been requested; consent can be revoked at any time.",
           "text3": "The data you enter in the contact form will remain with us until you request deletion, revoke your consent to storage, or the purpose for data storage no longer applies (e.g., after your request has been processed). Mandatory legal provisions – especially retention periods – remain unaffected."
+        },
+        "language": {
+          "title": "Storage of the language selection",
+          "text1": "If you select a language on this website, this setting is saved in your browser's local storage (localStorage) so that the website appears in the selected language on your next visit. The setting is not transmitted to us. It remains stored until you delete the website data in your browser.",
+          "text2": "The storage is necessary to provide the function you expressly requested and is based on § 25 para. 2 no. 2 TDDDG."
         },
         "email_phone": {
           "title": "Inquiry by email, telephone, or fax",

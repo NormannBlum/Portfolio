@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   TranslatePipe,
   TranslateDirective,
   TranslateService,
 } from '@ngx-translate/core';
+import { Language, LanguageService } from '../language/language.service';
 
 /**
  * `HeaderComponent` represents the top navigation bar of the application.
@@ -24,6 +25,8 @@ export class HeaderComponent {
    */
   isToggle = true;
 
+  private languageService = inject(LanguageService);
+
   /**
    * Creates an instance of `HeaderComponent`.
    *
@@ -37,8 +40,8 @@ export class HeaderComponent {
    *
    * @param language The language key to switch to (e.g. 'en', 'de').
    */
-  changeLanguage(language: string) {
-    this.translate.use(language);
+  changeLanguage(language: Language) {
+    this.languageService.select(language);
   }
 
   /**

@@ -3,11 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './shared/header/header.component';
 import { FooterComponent } from './shared/footer/footer.component';
-import {
-  TranslateService,
-  TranslatePipe,
-  TranslateDirective,
-} from '@ngx-translate/core';
+import { LanguageService } from './shared/language/language.service';
 
 @Component({
     selector: 'app-root',
@@ -16,8 +12,6 @@ import {
         RouterOutlet,
         HeaderComponent,
         FooterComponent,
-        // TranslatePipe,
-        // TranslateDirective,
     ],
     templateUrl: './app.component.html',
     styleUrl: './app.component.scss'
@@ -25,9 +19,7 @@ import {
 export class AppComponent {
   title = 'portfolio';
 
-  constructor(private translate: TranslateService) {
-    this.translate.addLangs(['de', 'en']);
-    this.translate.setDefaultLang('de');
-    this.translate.use('de');
+  constructor(languageService: LanguageService) {
+    languageService.init();
   }
 }
