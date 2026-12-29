@@ -19,15 +19,20 @@
 
 .skills-wrapper {
   position: relative;
+  width: 100%;
   border: 4px solid #000;
   padding: 2rem;
+
+  @media (max-width: $bp-mobile-lg) {
+    padding: 1.5rem 1rem;
+  }
 
   > h2 {
     position: absolute;
     top: 0;
     left: 50%;
     transform: translate(-50%, -50%);
-    background: $main-bg-color;
+    @include paper;
     padding: 0 1rem;
     text-align: center;
     white-space: nowrap;
@@ -38,35 +43,35 @@
   }
 }
 
+// A flex layout instead of a grid centers the last row if it is not full.
 .skills-container {
+  --columns: 6;
+  --gap: 1rem;
+
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  column-gap: 2rem;
-  row-gap: 2rem;
-  padding: 2rem 0;
+  gap: 3rem var(--gap);
+  margin: 0;
+  padding: 3rem 0;
+  list-style: none;
 
-  @media (max-width: 480px) {
-    row-gap: 1rem;
+  @media (max-width: $bp-desktop) {
+    --columns: 4;
+  }
+
+  @media (max-width: $bp-mobile-lg) {
+    --columns: 3;
+    --gap: 0.5rem;
+    row-gap: 2rem;
   }
 }
 
 .skill-item {
   @include dFlex($fd: column);
+  flex: 0 0 calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns));
+  gap: 0.5rem;
   text-align: center;
-  width: calc((100% - 4rem) / 3); // 3 Spalten inkl. gap (2rem * 2)
-  flex: 0 1 15%; // 👉 5 Items pro Reihe
-  max-width: 25%;
-  padding: 1rem;
-  box-sizing: border-box;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-
-  > img {
-    width: clamp(50px, 5vw, 70px);
-    height: clamp(50px, 5vw, 70px);
-    margin-bottom: 0.5rem;
-    transition: transform 0.3s linear;
-  }
 
   > span {
     font-size: clamp(12px, 3vw, 16px);
@@ -74,30 +79,29 @@
     color: black;
   }
 
-  &:hover {
-    > img {
-      animation: orbitBounceAnimation 0.3s forwards linear;
-    }
+  &:hover > span {
+    color: $primary-hl-color;
+  }
+}
 
-    > span {
-      color: $primary-hl-color;
-    }
+.skill-item > img,
+.skills-footer > img {
+  width: clamp(50px, 5vw, 70px);
+  height: clamp(50px, 5vw, 70px);
+}
+
+// Not limited to devices with a mouse on purpose: phones also apply `:hover` when
+// a finger touches the icon, and the animation should play there, too.
+.skill-item:hover > img,
+.skills-footer > img:hover {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: orbitBounceAnimation 0.3s forwards linear;
   }
 }
 
 .skills-footer {
   @include dFlex();
   gap: 1rem;
-
-  > img {
-    width: clamp(50px, 5vw, 70px);
-    height: clamp(50px, 5vw, 70px);
-    gap: 2rem;
-
-    &:hover {
-      animation: orbitBounceAnimation 0.3s forwards linear;
-    }
-  }
 
   > p {
     font-weight: bold;
