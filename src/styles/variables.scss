@@ -3,7 +3,9 @@ $primary-hl-color: #00bc8f;
 
 $dot-color: #d6d0c0;
 $dot-spacing: 100px;
-$dot-size: 3px;
+$dot-size: 4px;
+// Distance between the header and the first row of dots.
+$dot-start: 24px;
 
 $header-height: 72px;
 $hamburger-size: 44px;
@@ -18,5 +20,8 @@ $bp-tablet: 768px;
 $bp-mobile-lg: 576px;
 $bp-mobile-sm: 480px;
 $bp-low-height: 600px;
+
+// Moves the grid down so that a row lies `$dot-start` below the header.
+$dot-offset: $header-height + $dot-start - $dot-spacing * 0.5;
 
 $ease-out: cubic-bezier(0.23, 1, 0.32, 1);

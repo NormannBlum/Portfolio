@@ -21,7 +21,7 @@
   transform: translate(var(--x, 0), var(--y, 0));
   // Moves the pattern against the element, so the dots stay on the page grid.
   background-position: calc(var(--radius) - var(--x, 0px))
-    calc(var(--radius) - var(--y, 0px));
+    calc(var(--radius) - var(--y, 0px) + $dot-offset);
   mask-image: radial-gradient(circle closest-side, black, transparent);
   opacity: 0;
   transition: opacity 0.3s $ease-out;

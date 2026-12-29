@@ -12,7 +12,10 @@ function gridOffset(page: Page) {
       const rest = ((value % spacing) + spacing) % spacing;
       return Math.min(rest, spacing - rest);
     };
-    return Math.max(offset(left + scrollX + x), offset(top + scrollY + y));
+    const pageOffset = parseFloat(
+      getComputedStyle(document.body).backgroundPosition.split(',')[0].split(' ')[1]
+    );
+    return Math.max(offset(left + scrollX + x), offset(top + scrollY + y - pageOffset));
   }, DOT_SPACING);
 }
 
@@ -35,6 +38,17 @@ test('dots have the same spacing on every page', async ({ page }) => {
       `${DOT_SPACING}px ${DOT_SPACING}px`
     );
   }
+});
+
+test('the first row of dots starts right below the header', async ({ page }) => {
+  await page.goto('/');
+  const firstRow = await page.evaluate((spacing) => {
+    const [position] = getComputedStyle(document.body).backgroundPosition.split(',');
+    const headerHeight = document.querySelector('header')!.offsetHeight;
+    const center = parseFloat(position.split(' ')[1]) + spacing / 2;
+    return ((center - headerHeight) % spacing + spacing) % spacing;
+  }, DOT_SPACING);
+  expect(firstRow).toBe(24);
 });
 
 test('green dots follow the mouse and stay on the grid', async ({ page }) => {

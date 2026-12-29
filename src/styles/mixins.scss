@@ -17,6 +17,7 @@
     transparent calc($dot-size / 2 + 0.5px)
   );
   background-size: $dot-spacing $dot-spacing;
+  background-position: 0 $dot-offset;
 }
 
 /// Horizontal page padding for full-width elements. On wide screens it grows so
