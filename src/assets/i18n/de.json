@@ -28,7 +28,7 @@
   "portfolio": {
     "title": "Portfolio",
     "description": {
-      "headline": "Hier finden Sie eine Auswahl meiner Arbeiten - Interagieren Sie den Projekten, um sich einen Überblick von meinen Fähigkeiten zu verschaffen.",
+      "headline": "Hier finden Sie eine Auswahl meiner Arbeiten - Interagieren Sie mit den Projekten, um sich einen Überblick von meinen Fähigkeiten zu verschaffen.",
       "el-pollo-loco": "Ein Jump'n'Run Spiel, welches auf einem objektorientierten Ansatz basiert. Hilf Pepe, Münzen und Tabasco-Salsa zu finden, um gegen die verrückte Henne zu kämpfen.",
       "join": "Ein Aufgabenmanager nach dem Vorbild des Kanban-Systems. Erstellen und organisieren Sie Aufgaben mit Hilfe von Drag-and-Drop-Funktionen, weisen Sie Benutzer und Kategorien zu.",
       "pokedex": "Eine simple aufgebaute Bibliothek, basierend auf der PokéAPI, welche verschiedene Pokemon-Informationen bereitstellt und katalogisiert."
@@ -37,7 +37,7 @@
 
   "references": {
     "title": "Referenzen",
-    "description": "Ich arbeite erfolgreich alleine, aber auch sehr gerne in einem Team. Hier sehen sie, was meine Kollegen über die Zusammenarbeit mit mir zu sagen haben.",
+    "description": "Ich arbeite erfolgreich alleine, aber auch sehr gerne in einem Team. Hier sehen Sie, was meine Kollegen über die Zusammenarbeit mit mir zu sagen haben.",
     "text1": "Normann zeichnete sich durch hervorragende Kommunikationsfähigkeiten aus. Er kommunizierte stets klar und offen und machte unsere Zusammenarbeit sowohl effizient als auch angenehm. Seine professionelle und freundliche Herangehensweise trug wesentlich zum Erfolg des Projekts bei. Vielen Dank für die großartige Arbeit.",
     "text2": "Normann ist ein engagierter und zuverlässiger Teamkollege. Er erkannte eigenständig offene Aufgaben und stellte notwendigen Fragen, um das Team voranzubringen. Dabei achtete er sorgfältig auf die Gesamtaufgaben in dem er die Einhaltung unseres Kanban-Board konsequent bewahrte. Auch bei Fehlermeldungen oder Rückschlägen ließ er sich nicht aus der Ruhe bringen – er behielt den Spaß an der Arbeit und motivierte damit das ganze Team.",
     "text3": "Normann hat in unserer Teamarbeit herausragende Leistungen erbracht. Er hat sein Wissen effektiv genutzt, um komplexe Probleme zu lösen und innovative Lösungen zu entwickeln und hat unser Projekt erheblich vorangebracht. Er arbeitet zudem sehr gut im Team, bringt wertvolle Ideen ein und unterstützt andere Teammitglieder tatkräftig. Seine Expertise und sein Engagement haben wesentlich zum Erfolg unseres Projekts beigetragen."
@@ -63,7 +63,7 @@
 
   "legalnotice": {
     "title": "Impressum",
-    "legal": "Angaben gemäß § 5 TMG",
+    "legal": "Angaben gemäß § 5 DDG",
     "contact": {
       "title": "Kontakt",
       "phone": "Telefon: +49 176 55730283"
