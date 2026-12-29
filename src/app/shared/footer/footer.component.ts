@@ -18,6 +18,9 @@ import {
     styleUrl: './footer.component.scss'
 })
 export class FooterComponent {
+  /** Year shown in the copyright line. */
+  readonly currentYear = new Date().getFullYear();
+
   /**
    * Initializes the `FooterComponent` with translation service.
    *

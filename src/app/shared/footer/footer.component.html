@@ -3,7 +3,7 @@
     <div class="logo" (click)="scrollToTop()">
       <img src="./../../../assets/icon/nb-logo-black.png" alt="logo-header" />
     </div>
-    <a routerLink="/legalnotice" class="imprint">© Normann Blum 2025</a>
+    <p class="copyright">© Normann Blum {{ currentYear }}</p>
   </div>
 
   <div class="footer-right">
@@ -18,8 +18,9 @@
         <img src="./../../../assets/icon/linkedin.svg" alt="LinkedIn" />
       </a>
     </div>
-    <a routerLink="/legalnotice" class="legal-notice">{{
-      "footer.legal" | translate
-    }}</a>
+    <div class="legal-links">
+      <a routerLink="/legalnotice">{{ "footer.legal" | translate }}</a>
+      <a routerLink="/policy">{{ "footer.privacy" | translate }}</a>
+    </div>
   </div>
 </footer>

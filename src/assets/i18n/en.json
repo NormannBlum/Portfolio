@@ -71,7 +71,8 @@
   },
 
   "footer": {
-    "legal": "legal notice"
+    "legal": "legal notice",
+    "privacy": "privacy policy"
   },
 
   "policy": {

@@ -30,9 +30,7 @@
       }
     }
 
-    .imprint {
-      color: $main-bg-color;
-      text-decoration: none;
+    .copyright {
       font-size: 0.9rem;
       margin-bottom: 2rem;
     }
@@ -62,14 +60,14 @@
       }
     }
 
-    .legal-notice {
+    .legal-links {
+      display: flex;
+      gap: 1.5rem;
       font-size: 0.9rem;
-      color: $main-bg-color;
-      text-decoration: none;
       margin-top: 0.5rem;
       align-self: flex-end;
 
-      &:hover {
+      a:hover {
         text-decoration: underline;
       }
     }
@@ -92,7 +90,7 @@
     }
 
     .footer-right {
-      .legal-notice {
+      .legal-links {
         align-self: center;
       }
     }

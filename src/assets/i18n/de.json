@@ -71,7 +71,8 @@
   },
 
   "footer": {
-    "legal": "Impressum"
+    "legal": "Impressum",
+    "privacy": "Datenschutz"
   },
 
   "policy": {
