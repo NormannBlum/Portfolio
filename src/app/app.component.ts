@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './shared/header/header.component';
 import { FooterComponent } from './shared/footer/footer.component';
+import { DotGridComponent } from './shared/dot-grid/dot-grid.component';
 import { LanguageService } from './shared/language/language.service';
 
 @Component({
@@ -12,6 +13,7 @@ import { LanguageService } from './shared/language/language.service';
         RouterOutlet,
         HeaderComponent,
         FooterComponent,
+        DotGridComponent,
     ],
     templateUrl: './app.component.html',
     styleUrl: './app.component.scss'

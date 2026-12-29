@@ -1,0 +1,68 @@
+import type { Page } from '@playwright/test';
+import { expect, test } from './fixtures';
+
+const DOT_SPACING = 100;
+
+/** How far the green dots are off the page grid, in pixels. */
+function gridOffset(page: Page) {
+  return page.locator('.glow').evaluate((glow, spacing) => {
+    const { left, top } = glow.getBoundingClientRect();
+    const [x, y] = getComputedStyle(glow).backgroundPosition.split(' ').map(parseFloat);
+    const offset = (value: number) => {
+      const rest = ((value % spacing) + spacing) % spacing;
+      return Math.min(rest, spacing - rest);
+    };
+    return Math.max(offset(left + scrollX + x), offset(top + scrollY + y));
+  }, DOT_SPACING);
+}
+
+/** Distance between the center of the glow and a point in the window. */
+function distanceTo(page: Page, x: number, y: number) {
+  return page.locator('.glow').evaluate(
+    (glow, point) => {
+      const { left, top, width, height } = glow.getBoundingClientRect();
+      return Math.hypot(left + width / 2 - point.x, top + height / 2 - point.y);
+    },
+    { x, y }
+  );
+}
+
+test('dots have the same spacing on every page', async ({ page }) => {
+  for (const path of ['/', '/policy', '/legalnotice']) {
+    await page.goto(path);
+    await expect(page.locator('body')).toHaveCSS(
+      'background-size',
+      `${DOT_SPACING}px ${DOT_SPACING}px`
+    );
+  }
+});
+
+test('green dots follow the mouse and stay on the grid', async ({ page }) => {
+  await page.goto('/');
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  const glow = page.locator('.glow');
+  await expect(glow).toHaveCSS('opacity', '0');
+
+  for (const [x, y] of [[100, 200], [333, 411], [1279, 719]]) {
+    await page.mouse.move(x, y);
+    await expect(glow).toHaveCSS('opacity', '1');
+    await expect.poll(() => distanceTo(page, x, y)).toBeLessThanOrEqual(1);
+    expect(await gridOffset(page)).toBeLessThan(0.1);
+  }
+
+  // Scrolling moves the page under a resting mouse.
+  for (const top of [777, 100000]) {
+    await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), top);
+    await expect.poll(() => distanceTo(page, 1279, 719)).toBeLessThanOrEqual(1);
+    expect(await gridOffset(page)).toBeLessThan(0.1);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(height);
+});
+
+test('there is no mouse effect with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.mouse.move(300, 300);
+  await page.mouse.move(400, 400);
+  await expect(page.locator('.glow')).not.toHaveClass(/is-visible/);
+});
