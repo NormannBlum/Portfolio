@@ -29,5 +29,11 @@ for (const viewport of VIEWPORTS) {
       }
       await page.screenshot({ path: `${dir}/${name}-${size}.png`, fullPage: true });
     }
+
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.locator('.hamburger').click();
+    // Lets the burger icon finish its transition.
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: `${dir}/menu-${size}.png` });
   });
 }

@@ -12,7 +12,7 @@ const MENU_TARGETS = [
 ];
 
 async function openMenuAndClick(page: Page, name: string) {
-  await page.locator('.hamburger').click();
+  await page.getByRole('button', { name: 'Menü' }).click();
   await page.locator('.overlay').getByText(name, { exact: true }).click();
 }
 
@@ -70,7 +70,7 @@ test('language choice survives a reload and updates the document', async ({ page
   await expect(html).toHaveAttribute('lang', 'de');
   await expect(description).toHaveAttribute('content', /Frontend-Entwickler/);
 
-  await page.getByRole('button', { name: 'EN' }).click();
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
   await expect(html).toHaveAttribute('lang', 'en');
 
   await page.reload();
