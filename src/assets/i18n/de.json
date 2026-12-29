@@ -3,6 +3,11 @@
     "description": "Normann Blum, Frontend-Entwickler aus Essen. Ausgewählte Projekte mit Angular, TypeScript und JavaScript."
   },
 
+  "header": {
+    "menu": "Menü",
+    "home": "Zur Startseite"
+  },
+
   "header-component-links": {
     "aboutme": "Über mich",
     "mySkills": "Meine Skills",

@@ -22,6 +22,21 @@ body {
   background-repeat: no-repeat;
   background-position: center;
   overflow-x: hidden;
+
+  // Stops the page behind the open menu from scrolling on touch devices. With a
+  // mouse, `overscroll-behavior` does this. Hiding the scrollbar there would make
+  // the page jump sideways.
+  @media (hover: none) {
+    &:has(#main-menu.show) {
+      overflow: hidden;
+    }
+  }
+}
+
+// Sections receive the focus after a click in the menu. They are not controls, so
+// they need no focus ring.
+[tabindex="-1"]:focus {
+  outline: none;
 }
 
 button {

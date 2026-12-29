@@ -1,9 +1,10 @@
 <header>
-  <div class="logo-content">
-    <div class="logo" (click)="onLogoClick()">
-      <img src="./../../../assets/icon/nb-logo-new.png" alt="logo-header" />
-    </div>
-  </div>
+  <a class="logo" href="/" (click)="goHome($event)">
+    <img
+      src="./../../../assets/icon/nb-logo-new.png"
+      [alt]="'header.home' | translate"
+    />
+  </a>
 
   <div class="right-section">
     <div class="language-toggle">
@@ -25,14 +26,22 @@
     </div>
 
     <nav>
-      <div
+      <button
+        #menuButton
+        type="button"
         class="hamburger"
+        aria-controls="main-menu"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="'header.menu' | translate"
         (click)="toggleMenu()"
-        [ngClass]="{ toggleOpen: !isToggle, toggleClose: isToggle }"
-      ></div>
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
 
-      <div class="overlay" [ngClass]="{ show: !isToggle }">
-        <div class="overlay-content">
+      <div id="main-menu" class="overlay" [class.show]="menuOpen()">
+        <div class="overlay-links-main">
           <div class="component-links">
             <a
               href="#about-me-section"
@@ -54,26 +63,33 @@
               >{{ "header-component-links.portfolio" | translate }}</a
             >
           </div>
-          <div class="overlay-footer">
-            <div class="overlay-title">
-              <h2 (click)="scrollToSection($event, 'contact-section')">
-                Say Hi!
-              </h2>
-              <a href="mailto:mail@normann-blum.de"
-                >kontakt&#64;normann-blum.de</a
+        </div>
+
+        <div class="overlay-footer">
+          <div class="overlay-title">
+            <h2>
+              <a
+                href="#contact-section"
+                (click)="scrollToSection($event, 'contact-section')"
+                >Say Hi!</a
               >
-            </div>
-            <div class="overlay-links">
-              <a href="https://github.com/NormannBlum" target="_blank"
-                ><img src="assets/icon/github.svg" alt="Github"
-              /></a>
-              <a href="mailto:kontakt@normann-blum.de" target="_blank"
-                ><img src="assets/icon/mail.svg" alt="Email"
-              /></a>
-              <a href="https://linkedin.com/in/normann-blum-362141357" target="_blank"
-                ><img src="assets/icon/linkedin.svg" alt="Linkedin"
-              /></a>
-            </div>
+            </h2>
+            <a class="overlay-mail" href="mailto:mail@normann-blum.de"
+              >kontakt&#64;normann-blum.de</a
+            >
+          </div>
+          <div class="overlay-links">
+            <a href="https://github.com/NormannBlum" target="_blank"
+              ><img src="assets/icon/github.svg" alt="Github"
+            /></a>
+            <a href="mailto:kontakt@normann-blum.de" target="_blank"
+              ><img src="assets/icon/mail.svg" alt="Email"
+            /></a>
+            <a
+              href="https://linkedin.com/in/normann-blum-362141357"
+              target="_blank"
+              ><img src="assets/icon/linkedin.svg" alt="Linkedin"
+            /></a>
           </div>
         </div>
       </div>

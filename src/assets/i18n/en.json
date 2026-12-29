@@ -3,6 +3,11 @@
     "description": "Normann Blum, frontend developer from Essen, Germany. Selected projects built with Angular, TypeScript and JavaScript."
   },
 
+  "header": {
+    "menu": "Menu",
+    "home": "Go to homepage"
+  },
+
   "header-component-links": {
     "aboutme": "About me",
     "mySkills": "My skills",
