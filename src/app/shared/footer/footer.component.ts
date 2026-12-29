@@ -46,7 +46,7 @@ export class FooterComponent {
       window.location.pathname === '/' ||
       window.location.pathname === '/index.html'
     ) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0 });
     } else {
       window.location.href = '/';
     }

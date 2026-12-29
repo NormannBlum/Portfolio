@@ -3,12 +3,15 @@
 * {
   margin: 0;
   box-sizing: border-box;
-  scroll-behavior: smooth;
 }
 
 html {
   font-size: 16px;
-  scroll-padding-top: 72px;
+  scroll-padding-top: $header-height;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
