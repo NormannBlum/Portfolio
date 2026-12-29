@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { afterNextRender, Component, inject, Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   TranslatePipe,
@@ -26,6 +26,7 @@ export class HeaderComponent {
   isToggle = true;
 
   private languageService = inject(LanguageService);
+  private injector = inject(Injector);
 
   /**
    * Creates an instance of `HeaderComponent`.
@@ -45,18 +46,47 @@ export class HeaderComponent {
   }
 
   /**
-   * Scrolls smoothly to a section of the page by its element ID and toggles the mobile menu.
+   * Goes to a section by its element ID and closes the menu.
+   *
+   * On the homepage the page scrolls there smoothly. The sections do not exist on
+   * other pages, so from there the homepage opens directly at the section.
    *
    * @param event The triggering click event.
    * @param sectionId The ID of the section to scroll to.
    */
-  scrollToSection(event: Event, sectionId: string) {
+  async scrollToSection(event: Event, sectionId: string) {
     event.preventDefault();
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
     this.isToggle = true;
+
+    if (document.getElementById(sectionId)) {
+      this.scrollIntoView(sectionId, 'smooth');
+      return;
+    }
+
+    await this.router.navigate(['/']);
+    afterNextRender(
+      async () => {
+        // No smooth scrolling here: Safari stops it when the layout changes, which
+        // happens while the fonts load. They also move the section a little, so
+        // the position is corrected once they are ready.
+        this.scrollIntoView(sectionId, 'instant');
+        await document.fonts.ready;
+        this.scrollIntoView(sectionId, 'instant');
+      },
+      { injector: this.injector }
+    );
+  }
+
+  /**
+   * Scrolls to an element on the current page.
+   *
+   * @param elementId The ID of the element to scroll to.
+   * @param behavior Whether to scroll smoothly or to jump.
+   */
+  private scrollIntoView(elementId: string, behavior: ScrollBehavior) {
+    document
+      .getElementById(elementId)
+      ?.scrollIntoView({ behavior, block: 'start' });
   }
 
   /**
