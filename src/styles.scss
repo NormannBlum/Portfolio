@@ -6,6 +6,10 @@
 }
 
 html {
+  // Two very light tiles, fine fibers and grain, that make the cream background look
+  // like paper. Their sizes differ, so no repetition is visible.
+  --paper: url("./assets/img/paper-fibers.svg"), url("./assets/img/paper-grain.png");
+
   font-size: 16px;
   scroll-padding-top: $header-height;
 
@@ -15,7 +19,7 @@ html {
 }
 
 body {
-  @include dotGrid($dot-color);
+  @include dotGrid($dot-color, $paper: true);
   position: relative;
   background-color: $main-bg-color;
   font-family: "Overpass";

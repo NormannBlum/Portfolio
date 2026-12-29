@@ -7,7 +7,7 @@ header {
   top: 0;
   z-index: 100;
   height: $header-height;
-  background-color: $main-bg-color;
+  @include paper;
 }
 
 .logo > img {
@@ -128,7 +128,7 @@ header {
   height: calc(100dvh - #{$header-height});
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: $main-bg-color;
+  @include paper;
 
   &.show {
     display: flex;

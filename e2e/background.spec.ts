@@ -35,7 +35,7 @@ test('dots have the same spacing on every page', async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('body')).toHaveCSS(
       'background-size',
-      `${DOT_SPACING}px ${DOT_SPACING}px`
+      `${DOT_SPACING}px ${DOT_SPACING}px, auto, auto`
     );
   }
 });

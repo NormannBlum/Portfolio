@@ -10,14 +10,29 @@
 /// Dot grid of the notebook background.
 ///
 /// @param {Color} $color - Color of the dots.
-@mixin dotGrid($color) {
-  background-image: radial-gradient(
+/// @param {Bool} $paper - Whether to add the paper texture below the dots.
+@mixin dotGrid($color, $paper: false) {
+  $dots: radial-gradient(
     circle,
     $color calc($dot-size / 2 - 0.5px),
     transparent calc($dot-size / 2 + 0.5px)
   );
-  background-size: $dot-spacing $dot-spacing;
-  background-position: 0 $dot-offset;
+
+  @if $paper {
+    background-image: $dots, var(--paper);
+    background-size: $dot-spacing $dot-spacing, auto, auto;
+    background-position: 0 $dot-offset, 0 0, 0 0;
+  } @else {
+    background-image: $dots;
+    background-size: $dot-spacing $dot-spacing;
+    background-position: 0 $dot-offset;
+  }
+}
+
+/// Cream paper without dots, for elements that cover the page background.
+@mixin paper {
+  background-color: $main-bg-color;
+  background-image: var(--paper);
 }
 
 /// Horizontal page padding for full-width elements. On wide screens it grows so
