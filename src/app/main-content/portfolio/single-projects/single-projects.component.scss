@@ -55,6 +55,8 @@
 
 .project-image {
   flex: 0 1 auto;
+  // Reserves the space before the image has loaded, so the page does not jump.
+  width: 100%;
   max-width: 500px;
   aspect-ratio: 16 / 9;
   display: flex;
@@ -63,6 +65,7 @@
   position: relative;
 
   img {
+    display: block;
     width: 100%;
     height: auto;
     object-fit: cover;
