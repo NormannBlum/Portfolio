@@ -21,11 +21,11 @@
   @if $paper {
     background-image: $dots, var(--paper);
     background-size: $dot-spacing $dot-spacing, auto, auto;
-    background-position: 0 $dot-offset, 0 0, 0 0;
+    background-position: 50% $dot-offset, 0 0, 0 0;
   } @else {
     background-image: $dots;
     background-size: $dot-spacing $dot-spacing;
-    background-position: 0 $dot-offset;
+    background-position: 50% $dot-offset;
   }
 }
 

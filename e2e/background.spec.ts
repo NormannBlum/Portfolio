@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 
-const DOT_SPACING = 140;
+const DOT_SPACING = 150;
 
 /** The element at the pointer. The others are fading copies of it. */
 const glow = (page: Page) => page.locator('.glow').last();
@@ -18,7 +18,9 @@ function gridOffset(page: Page) {
     const pageOffset = parseFloat(
       getComputedStyle(document.body).backgroundPosition.split(',')[0].split(' ')[1]
     );
-    return Math.max(offset(left + scrollX + x), offset(top + scrollY + y - pageOffset));
+    // The grid is centered, so one column of dots lies in the middle of the page.
+    const pageLeft = (document.body.clientWidth - spacing) / 2;
+    return Math.max(offset(left + scrollX + x - pageLeft), offset(top + scrollY + y - pageOffset));
   }, DOT_SPACING);
 }
 
