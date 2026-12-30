@@ -8,7 +8,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Language, LanguageService } from '../language/language.service';
 
 /**
@@ -31,15 +31,10 @@ export class HeaderComponent {
     viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
 
   private languageService = inject(LanguageService);
+  private router = inject(Router);
   private injector = inject(Injector);
 
-  /**
-   * Creates an instance of `HeaderComponent`.
-   *
-   * @param translate The translation service used to change languages.
-   * @param router The Angular router used for navigation.
-   */
-  constructor(public translate: TranslateService, private router: Router) {}
+  protected readonly language = this.languageService.current;
 
   /**
    * Changes the application's current language.

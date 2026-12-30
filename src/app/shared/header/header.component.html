@@ -10,7 +10,7 @@
     <div class="language-toggle">
       <button
         class="lang-btn"
-        [class.active]="translate.currentLang === 'en'"
+        [class.active]="language() === 'en'"
         (click)="changeLanguage('en')"
       >
         EN
@@ -18,7 +18,7 @@
 
       <button
         class="lang-btn"
-        [class.active]="translate.currentLang === 'de'"
+        [class.active]="language() === 'de'"
         (click)="changeLanguage('de')"
       >
         DE

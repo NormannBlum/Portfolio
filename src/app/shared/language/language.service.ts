@@ -1,4 +1,4 @@
-import { DOCUMENT, inject, Injectable } from '@angular/core';
+import { DOCUMENT, inject, Injectable, signal } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -22,12 +22,18 @@ export class LanguageService {
   private meta = inject(Meta);
   private document = inject(DOCUMENT);
 
+  private readonly currentLanguage = signal<Language>(DEFAULT_LANGUAGE);
+
+  /** Language the website is currently shown in. */
+  readonly current = this.currentLanguage.asReadonly();
+
   /** Starts with the remembered language, or with German on the first visit. */
   init() {
     this.translate.addLangs([...LANGUAGES]);
     this.translate.setDefaultLang(DEFAULT_LANGUAGE);
 
     this.translate.onLangChange.subscribe(({ lang }) => {
+      this.currentLanguage.set(this.toLanguage(lang) ?? DEFAULT_LANGUAGE);
       this.document.documentElement.lang = lang;
       this.meta.updateTag({
         name: 'description',
@@ -56,10 +62,14 @@ export class LanguageService {
   /** Reads the remembered language and ignores unknown values. */
   private readStored(): Language | undefined {
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      return LANGUAGES.find((language) => language === stored);
+      return this.toLanguage(localStorage.getItem(STORAGE_KEY));
     } catch {
       return undefined;
     }
+  }
+
+  /** Returns the value if it is a language of the website. */
+  private toLanguage(value: string | null): Language | undefined {
+    return LANGUAGES.find((language) => language === value);
   }
 }

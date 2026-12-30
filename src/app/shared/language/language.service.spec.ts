@@ -29,6 +29,7 @@ describe('LanguageService', () => {
     service.init();
     service.select('en');
 
+    expect(service.current()).toBe('en');
     expect(document.documentElement.lang).toBe('en');
     expect(localStorage.getItem('language')).toBe('en');
   });
