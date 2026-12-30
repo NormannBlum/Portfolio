@@ -36,6 +36,7 @@
 
   "portfolio": {
     "title": "Portfolio",
+    "open-project": "{{title}} im Browser öffnen",
     "description": {
       "headline": "Hier finden Sie eine Auswahl meiner Arbeiten - Interagieren Sie mit den Projekten, um sich einen Überblick von meinen Fähigkeiten zu verschaffen.",
       "el-pollo-loco": "Ein Jump'n'Run Spiel, welches auf einem objektorientierten Ansatz basiert. Hilf Pepe, Münzen und Tabasco-Salsa zu finden, um gegen die verrückte Henne zu kämpfen.",

@@ -36,6 +36,7 @@
 
   "portfolio": {
     "title": "Portfolio",
+    "open-project": "Open {{title}} in the browser",
     "description": {
       "headline": "Explore a selection of my work here - Interact with projects to seemy skills in action.",
       "el-pollo-loco": "A Jump'n'Run game based on object-oriented approach. Help Pepe to find coins and tabasco salsa to fight against the crazy hen.",
