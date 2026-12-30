@@ -140,7 +140,7 @@ button[type="submit"] {
   padding: 16px 48px;
   border: 4px solid $main-bg-color;
   // Covers the dots of the note.
-  background-color: black;
+  background-color: var(--note-color);
   color: $main-bg-color;
   font: bold 1.125rem "Overpass";
   transition: color 0.2s ease, border-color 0.2s ease, transform 0.16s $ease-out;
@@ -209,9 +209,74 @@ button[type="submit"] {
   overflow: hidden;
 }
 
+// The notepad the form is written on. Its page is a little lighter than the black
+// around it, so it stands out as the area to write on.
 .form-wrapper {
+  --note-color: #1b1a18;
+  --note-edge: #{rgba($main-bg-color, 0.5)};
+
+  // CSS variable, because Sass would calculate the round() and the / below itself.
+  --dot-spacing: 100px;
+  --first-row: 70px;
+
+  position: relative;
+  isolation: isolate;
   width: 100%;
   max-width: 760px;
+  margin: 4rem 0 1.5rem;
+  padding: 4.5rem 4rem 2rem;
+  border: 1px solid var(--note-edge);
+  border-radius: 3px 3px 8px 8px;
+  background:
+    // Shadow of the binding, and light from the top left.
+    linear-gradient(rgba(black, 0.5), transparent 6rem),
+    radial-gradient(90% 60% at 25% 12%, rgba($main-bg-color, 0.07), transparent),
+    url("../../../assets/img/note-grain.png"),
+    var(--note-color);
+  // Edges of the pages below.
+  box-shadow:
+    0 5px 0 -1px #131211,
+    0 5px 0 0 #{rgba($main-bg-color, 0.5)},
+    0 10px 0 -2px #0e0d0c,
+    0 10px 0 -1px #{rgba($main-bg-color, 0.38)},
+    0 15px 0 -3px #0a0909,
+    0 15px 0 -2px #{rgba($main-bg-color, 0.28)};
+
+  // Dot grid: as many whole columns as fit, centred, so the outer dots never stick to the edge.
+  // It starts at the top, so the dots stay in place when the page gets longer.
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: var(--first-row) 0 1.5rem;
+    width: calc(100% - var(--dot-spacing));
+    width: calc(round(100%, var(--dot-spacing)) - var(--dot-spacing) + 5px);
+    // Only whole rows, otherwise the last one could be cut in half.
+    height: calc(round(down, 100% - var(--first-row) - 1.5rem, var(--dot-spacing)) + 5px);
+    margin-inline: auto;
+    background: radial-gradient(
+        circle at 2.5px 2.5px,
+        rgba($main-bg-color, 0.4) 1.5px,
+        transparent 2.25px
+      )
+      0 0 / var(--dot-spacing) var(--dot-spacing);
+  }
+
+  // Wire binding.
+  &::before {
+    content: "";
+    position: absolute;
+    top: -34px;
+    left: 10px;
+    right: 10px;
+    height: 72px;
+    background: url("../../../assets/img/notebook-ring.svg") left top / 42px 72px round no-repeat;
+  }
+
+  @media (max-width: $bp-tablet) {
+    --first-row: 62px;
+    padding: 4rem 1.25rem 1.5rem;
+  }
 }
 
 form {
