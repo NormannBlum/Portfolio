@@ -1,33 +1,33 @@
 <section
   class="project"
-  [class.reverse-layout]="reverseLayout"
+  [class.reverse-layout]="reverseLayout()"
   appScrollReveal
   [revealOnce]="false"
   [revealThreshold]="0"
   revealMargin="-20% 0px -45% 0px"
 >
-  <p class="project-number">{{ projectNumber }}</p>
+  <p class="project-number">{{ number() }}</p>
   <div class="project-image">
-    <a href="{{ projectLink }}" target="_blank">
+    <a [href]="project().link" target="_blank">
       <img
-        src="{{ projectImage }}"
-        [alt]="'portfolio.open-project' | translate: { title: projectTitle }"
+        [src]="project().image"
+        [alt]="'portfolio.open-project' | translate: { title: project().title }"
       />
     </a>
   </div>
   <div class="project-info">
-    <h3>{{ projectTitle }}</h3>
+    <h3>{{ project().title }}</h3>
     <p class="tech-stack">
-      <span>{{ projectSkills }}</span>
+      <span>{{ project().skills }}</span>
     </p>
     <p class="description">
-      <span>{{ projectDescription }}</span>
+      <span>{{ project().description | translate }}</span>
     </p>
     <a
-      href="{{ projectGithub }}"
+      [href]="project().github"
       target="_blank"
       class="github-button"
-      [attr.aria-label]="'Github: ' + projectTitle"
+      [attr.aria-label]="'Github: ' + project().title"
       >Github</a
     >
   </div>

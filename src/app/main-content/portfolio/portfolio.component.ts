@@ -1,16 +1,10 @@
 import { Component } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { Project } from './project.model';
 import { SingleProjectsComponent } from './single-projects/single-projects.component';
-import {
-  TranslatePipe,
-  TranslateDirective,
-  TranslateService,
-} from '@ngx-translate/core';
 
 /**
- * The `PortfolioComponent` is responsible for displaying a portfolio section,
- * which includes multiple `SingleProjectsComponent` entries.
- *
- * It also supports dynamic language switching using `@ngx-translate/core`.
+ * `PortfolioComponent` displays the portfolio section with all projects.
  */
 @Component({
     selector: 'app-portfolio',
@@ -19,19 +13,30 @@ import {
     styleUrl: './portfolio.component.scss'
 })
 export class PortfolioComponent {
-  /**
-   * Creates an instance of `PortfolioComponent`.
-   *
-   * @param translate The translation service used to switch languages.
-   */
-  constructor(public translate: TranslateService) {}
-
-  /**
-   * Changes the currently active language in the translation service.
-   *
-   * @param language The language key to switch to (e.g. 'en', 'de').
-   */
-  changeLanguage(language: string) {
-    this.translate.use(language);
-  }
+  protected readonly projects: readonly Project[] = [
+    {
+      title: 'El Pollo Loco',
+      skills: 'JavaScript | HTML | CSS',
+      description: 'portfolio.description.el-pollo-loco',
+      image: './assets/img/elpolloloco.png',
+      link: 'https://elpolloloco.normann-blum.de/',
+      github: 'https://github.com/NormannBlum/ElPolloLoco',
+    },
+    {
+      title: 'Join',
+      skills: 'Angular | TypeScript | HTML | CSS | Firebase',
+      description: 'portfolio.description.join',
+      image: './assets/img/join.jpg',
+      link: 'https://join.normann-blum.de/',
+      github: 'https://github.com/NormannBlum/Join',
+    },
+    {
+      title: 'Pokédex',
+      skills: 'JavaScript | HTML | CSS | Api',
+      description: 'portfolio.description.pokedex',
+      image: './assets/img/pokedex.png',
+      link: 'https://pokedex.normann-blum.de/',
+      github: 'https://github.com/NormannBlum/Pokedex',
+    },
+  ];
 }
