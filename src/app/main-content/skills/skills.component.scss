@@ -92,8 +92,12 @@
 // a finger touches the icon, and the animation should play there, too.
 .skill-item:hover > img,
 .skills-footer > img:hover {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: orbitBounceAnimation 0.3s forwards linear;
+  // Keep the animation outside of `@media`. Angular does not rename it in there
+  // in the production build, so it would not find its keyframes.
+  animation: orbitBounceAnimation 0.3s forwards linear;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 }
 
