@@ -27,7 +27,7 @@
   },
 
   "my-skills": {
-    "title": "My skills",
+    "title": "Meine Skills",
     "info": {
       "question": "Fehlt etwas?",
       "contact": "Schreiben Sie mir,",
@@ -39,10 +39,10 @@
     "title": "Portfolio",
     "open-project": "{{title}} im Browser öffnen",
     "description": {
-      "headline": "Hier finden Sie eine Auswahl meiner Arbeiten - Interagieren Sie mit den Projekten, um sich einen Überblick von meinen Fähigkeiten zu verschaffen.",
-      "el-pollo-loco": "Ein Jump'n'Run Spiel, welches auf einem objektorientierten Ansatz basiert. Hilf Pepe, Münzen und Tabasco-Salsa zu finden, um gegen die verrückte Henne zu kämpfen.",
+      "headline": "Hier finden Sie eine Auswahl meiner Arbeiten - Interagieren Sie mit den Projekten, um sich einen Überblick über meine Fähigkeiten zu verschaffen.",
+      "el-pollo-loco": "Ein Jump-and-Run-Spiel, welches auf einem objektorientierten Ansatz basiert. Hilf Pepe, Münzen und Tabasco-Salsa zu finden, um gegen die verrückte Henne zu kämpfen.",
       "join": "Ein Aufgabenmanager nach dem Vorbild des Kanban-Systems. Erstellen und organisieren Sie Aufgaben mit Hilfe von Drag-and-Drop-Funktionen, weisen Sie Benutzer und Kategorien zu.",
-      "pokedex": "Eine simple aufgebaute Bibliothek, basierend auf der PokéAPI, welche verschiedene Pokemon-Informationen bereitstellt und katalogisiert."
+      "pokedex": "Eine einfach aufgebaute Bibliothek, basierend auf der PokéAPI, welche verschiedene Pokémon-Informationen bereitstellt und katalogisiert."
     }
   },
 
@@ -50,7 +50,7 @@
     "title": "Referenzen",
     "description": "Ich arbeite erfolgreich alleine, aber auch sehr gerne in einem Team. Hier sehen Sie, was meine Kollegen über die Zusammenarbeit mit mir zu sagen haben.",
     "text1": "Normann zeichnete sich durch hervorragende Kommunikationsfähigkeiten aus. Er kommunizierte stets klar und offen und machte unsere Zusammenarbeit sowohl effizient als auch angenehm. Seine professionelle und freundliche Herangehensweise trug wesentlich zum Erfolg des Projekts bei. Vielen Dank für die großartige Arbeit.",
-    "text2": "Normann ist ein engagierter und zuverlässiger Teamkollege. Er erkannte eigenständig offene Aufgaben und stellte notwendigen Fragen, um das Team voranzubringen. Dabei achtete er sorgfältig auf die Gesamtaufgaben in dem er die Einhaltung unseres Kanban-Board konsequent bewahrte. Auch bei Fehlermeldungen oder Rückschlägen ließ er sich nicht aus der Ruhe bringen – er behielt den Spaß an der Arbeit und motivierte damit das ganze Team.",
+    "text2": "Normann ist ein engagierter und zuverlässiger Teamkollege. Er erkannte eigenständig offene Aufgaben und stellte notwendige Fragen, um das Team voranzubringen. Dabei achtete er sorgfältig auf die Gesamtaufgaben, indem er die Einhaltung unseres Kanban-Boards konsequent bewahrte. Auch bei Fehlermeldungen oder Rückschlägen ließ er sich nicht aus der Ruhe bringen – er behielt den Spaß an der Arbeit und motivierte damit das ganze Team.",
     "text3": "Normann hat in unserer Teamarbeit herausragende Leistungen erbracht. Er hat sein Wissen effektiv genutzt, um komplexe Probleme zu lösen und innovative Lösungen zu entwickeln und hat unser Projekt erheblich vorangebracht. Er arbeitet zudem sehr gut im Team, bringt wertvolle Ideen ein und unterstützt andere Teammitglieder tatkräftig. Seine Expertise und sein Engagement haben wesentlich zum Erfolg unseres Projekts beigetragen."
   },
 
@@ -115,7 +115,6 @@
           },
           "rights": {
             "title": "Welche Rechte haben Sie bezüglich Ihrer Daten?",
-            "text": "You have the right at any time to receive information free of charge about the origin, recipient, and purpose of your stored personal data. You also have a right to request the correction or deletion of this data. If you have given your consent to data processing, you can revoke this consent at any time for the future. Furthermore, you have the right to request the restriction of the processing of your personal data under certain circumstances. You also have a right to lodge a complaint with the competent supervisory authority.",
             "text2": "Wenn Sie eine Einwilligung zur Datenverarbeitung erteilt haben, können Sie diese Einwilligung jederzeit für die Zukunft widerrufen.",
             "text1": "Sie haben jederzeit das Recht, unentgeltlich Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten zu erhalten. Sie haben außerdem ein Recht, die Berichtigung oder Löschung dieser Daten zu verlangen.",
             "text3": "Außerdem haben Sie das Recht, unter bestimmten Umständen die Einschränkung der Verarbeitung Ihrer personenbezogenen Daten zu verlangen.",
