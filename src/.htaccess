@@ -16,3 +16,12 @@
   # Everything else is an Angular route.
   RewriteRule ^ index.html [L]
 </IfModule>
+
+# The translations keep their file name in every build. Without this rule,
+# browsers may show old texts after an upload. "no-cache" still allows caching,
+# but the browser has to ask first whether the file has changed.
+<IfModule mod_headers.c>
+  <FilesMatch "^(de|en)\.json$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
