@@ -39,6 +39,17 @@ describe('ScrollRevealDirective', () => {
     expect(target.classList.contains('is-visible')).toBeTrue();
   });
 
+  it('does not reveal the element outside the area set by the margin', async () => {
+    const directive = fixture.debugElement.children[0].injector.get(ScrollRevealDirective);
+    directive.revealMargin = '0px 0px -100% 0px';
+    directive.revealThreshold = 1;
+    fixture.detectChanges();
+
+    await new Promise((resolve) => setTimeout(resolve, 200));
+
+    expect(target.classList.contains('is-visible')).toBeFalse();
+  });
+
   it('keeps the element revealed after it has been destroyed', async () => {
     fixture.detectChanges();
     await waitForClass(target, 'is-visible');

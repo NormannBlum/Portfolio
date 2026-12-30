@@ -30,6 +30,12 @@ export class ScrollRevealDirective implements AfterViewInit, OnDestroy {
   /** Fraction of the element that must be visible before it is revealed (0 to 1). */
   @Input() revealThreshold = 0.35;
 
+  /**
+   * Grows or shrinks the area of the screen that counts as visible, written like a
+   * CSS margin. `-20% 0px` leaves out the top and bottom fifth.
+   */
+  @Input() revealMargin = '0px';
+
   /** Whether the element is revealed only once instead of on every re-entry. */
   @Input() revealOnce = true;
 
@@ -54,7 +60,7 @@ export class ScrollRevealDirective implements AfterViewInit, OnDestroy {
 
     this.observer = new IntersectionObserver(
       (entries) => this.handleIntersection(entries),
-      { threshold: this.revealThreshold }
+      { threshold: this.revealThreshold, rootMargin: this.revealMargin }
     );
     this.observer.observe(this.elementRef.nativeElement);
   }
