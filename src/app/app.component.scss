@@ -1,0 +1,11 @@
+// Keeps the footer at the bottom of the window on short pages.
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+main {
+  flex: 1;
+}

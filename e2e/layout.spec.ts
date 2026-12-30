@@ -205,3 +205,11 @@ test('small links and buttons are easy to tap', async ({ page }) => {
     }
   }
 });
+
+test('the footer ends at the bottom of the window on short pages', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1400 });
+  await page.goto('/legalnotice');
+
+  const footer = (await page.locator('footer').boundingBox())!;
+  expect(footer.y + footer.height).toBeCloseTo(1400, 0);
+});
