@@ -213,3 +213,14 @@ test('the footer ends at the bottom of the window on short pages', async ({ page
   const footer = (await page.locator('footer').boundingBox())!;
   expect(footer.y + footer.height).toBeCloseTo(1400, 0);
 });
+
+for (const path of ['/legalnotice', '/policy']) {
+  test(`${path} links the email address`, async ({ page }) => {
+    await page.goto(path);
+
+    await expect(page.locator('main').getByRole('link', { name: 'kontakt@normann-blum.de' })).toHaveAttribute(
+      'href',
+      'mailto:kontakt@normann-blum.de'
+    );
+  });
+}

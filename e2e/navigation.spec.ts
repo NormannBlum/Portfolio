@@ -92,3 +92,19 @@ test('every page has its own title in the current language', async ({ page }) =>
   await page.goto('/policy');
   await expect(page).toHaveTitle('Privacy Policy | Normann Blum');
 });
+
+// The privacy policy promises this.
+test('the pages set no cookies and load nothing from other providers', async ({ context, page }) => {
+  const hosts = new Set<string>();
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (url.protocol.startsWith('http')) hosts.add(url.host);
+  });
+
+  for (const path of ['/', '/policy', '/legalnotice']) {
+    await page.goto(path, { waitUntil: 'networkidle' });
+  }
+
+  expect([...hosts]).toEqual([new URL(page.url()).host]);
+  expect(await context.cookies()).toEqual([]);
+});
