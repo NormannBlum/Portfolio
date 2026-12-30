@@ -183,8 +183,15 @@ test('footer logo works with the keyboard', async ({ page }) => {
     await page.goto(path);
     const logo = page.locator('footer').getByRole('link', { name: 'Zur Startseite' });
     await logo.focus();
-    // The browser scrolls smoothly to the logo first.
+    // The browser scrolls smoothly to the logo first. Chrome stops a few pixels
+    // below the top if the next scroll starts before this one has ended.
     await expect(logo).toBeInViewport({ ratio: 1 });
+    let position = -1;
+    await expect
+      .poll(async () => position === (position = await page.evaluate(() => scrollY)), {
+        intervals: [200],
+      })
+      .toBe(true);
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL('/');
     await expect(page.locator('app-hero')).toBeVisible();

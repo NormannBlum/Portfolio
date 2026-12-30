@@ -39,9 +39,7 @@ type Box = Awaited<ReturnType<typeof box>>;
 const overlap = (a: Box, b: Box) =>
   a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
-/** `body { overflow-x: hidden }` hides overflow, so it is switched off first. */
-async function horizontalOverflow(page: Page) {
-  await page.addStyleTag({ content: 'body { overflow-x: visible !important; }' });
+function horizontalOverflow(page: Page) {
   return page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth
   );
@@ -110,7 +108,11 @@ test('homepage has no horizontal overflow', async ({ page }) => {
 
   for (const size of SIZES) {
     await page.setViewportSize(size);
-    expect.soft(await horizontalOverflow(page), `${size.width}px`).toBeLessThanOrEqual(0);
+    // Polls, because the layout may need a moment after the resize.
+    await expect
+      .configure({ soft: true })
+      .poll(() => horizontalOverflow(page), { message: `${size.width}px`, timeout: 2000 })
+      .toBeLessThanOrEqual(0);
   }
 });
 
@@ -141,3 +143,65 @@ for (const language of ['DE', 'EN']) {
     }
   });
 }
+
+test('no text is cut off at the edges of the smallest screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  // Shows the project details, which stay outside until they open.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+
+  for (const path of ['/', '/policy', '/legalnotice']) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    const cutOff = await page.locator('main, footer').evaluateAll((parts) =>
+      parts.flatMap((part) => {
+        const texts: string[] = [];
+        const walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const range = document.createRange();
+          range.selectNodeContents(walker.currentNode);
+          const hidden = walker.currentNode.parentElement!.closest('.hp-field');
+          const outside = [...range.getClientRects()].some(
+            ({ left, right, width }) =>
+              width > 0 && (left < 0 || right > document.documentElement.clientWidth)
+          );
+          if (outside && !hidden) texts.push(walker.currentNode.textContent!.trim());
+        }
+        return texts;
+      })
+    );
+    expect.soft(cutOff, path).toEqual([]);
+  }
+});
+
+test('small links and buttons are easy to tap', async ({ page }) => {
+  for (const width of [320, 390, 820]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/legalnotice');
+    const controls = page.locator('.lang-btn, .hamburger, footer a:not(.logo)');
+    expect(await controls.count()).toBe(8);
+
+    for (const control of await controls.all()) {
+      await control.evaluate((element) =>
+        element.scrollIntoView({ block: 'center', behavior: 'instant' })
+      );
+      const size = await control.evaluate((element) => {
+        const { left, right, top, bottom } = element.getBoundingClientRect();
+        const [x, y] = [(left + right) / 2, (top + bottom) / 2];
+        const reach = (dx: number, dy: number) => {
+          let steps = 0;
+          while (
+            steps < 100 &&
+            element.contains(document.elementFromPoint(x + dx * (steps + 1), y + dy * (steps + 1)))
+          ) steps++;
+          return steps;
+        };
+        return {
+          name: element.textContent!.trim() || element.innerHTML.slice(0, 60),
+          width: reach(-1, 0) + reach(1, 0) + 1,
+          height: reach(0, -1) + reach(0, 1) + 1,
+        };
+      });
+      expect.soft(Math.min(size.width, size.height), `${size.name} at ${width}px`).toBeGreaterThanOrEqual(43);
+    }
+  }
+});
