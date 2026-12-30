@@ -10,7 +10,7 @@
 
   "header-component-links": {
     "aboutme": "Über mich",
-    "mySkills": "Meine Skills",
+    "mySkills": "Skills",
     "portfolio": "Portfolio"
   },
 
@@ -27,7 +27,7 @@
   },
 
   "my-skills": {
-    "title": "Meine Skills",
+    "title": "Skills",
     "info": {
       "question": "Fehlt etwas?",
       "contact": "Schreiben Sie mir,",

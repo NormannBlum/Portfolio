@@ -33,11 +33,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     @include paper;
-    // Leaves room for the frame on both sides on small screens.
-    font-size: min(7.5vw, $h2-font-size);
     padding: 0 1rem;
-    text-align: center;
-    white-space: nowrap;
 
     @media (max-width: 576px) {
       padding: 0 0.5rem;

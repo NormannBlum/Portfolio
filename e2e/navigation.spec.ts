@@ -6,7 +6,7 @@ const LINKEDIN = 'https://linkedin.com/in/normann-blum-362141357';
 
 const MENU_TARGETS = [
   { name: 'Über mich', section: '#about-me-section' },
-  { name: 'Meine Skills', section: '#my-skills-section' },
+  { name: 'Skills', section: '#my-skills-section' },
   { name: 'Portfolio', section: '#portfolio-section' },
   { name: 'Say Hi!', section: '#contact-section' },
 ];

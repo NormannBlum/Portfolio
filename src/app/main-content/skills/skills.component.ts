@@ -9,7 +9,7 @@ interface Skill {
 }
 
 /**
- * `SkillsComponent` displays the "My skills" section.
+ * `SkillsComponent` displays the "Skills" section.
  *
  * The icons are from Simple Icons 16.42.0 (https://simpleicons.org, CC0). The CSS
  * shield is from version 13.21.0. REST API and Scrum are drawn for this page.
