@@ -1,8 +1,11 @@
 <footer class="footer">
   <div class="footer-left">
-    <div class="logo" (click)="scrollToTop()">
-      <img src="./../../../assets/icon/nb-logo-black.png" alt="logo-header" />
-    </div>
+    <a class="logo" routerLink="/" (click)="scrollToTop()">
+      <img
+        src="./../../../assets/icon/nb-logo-black.png"
+        [alt]="'header.home' | translate"
+      />
+    </a>
     <p class="copyright">© Normann Blum {{ currentYear }}</p>
   </div>
 

@@ -47,7 +47,7 @@ for (const path of ['/policy', '/legalnotice']) {
       window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })
     );
     await menuButton(page).click();
-    await page.getByRole('link', { name: 'Zur Startseite' }).click();
+    await page.getByRole('banner').getByRole('link', { name: 'Zur Startseite' }).click();
 
     await expect(page).toHaveURL('/');
     await expect(overlay(page)).toBeHidden();
@@ -59,7 +59,7 @@ for (const path of ['/policy', '/legalnotice']) {
 test('logo on the homepage scrolls to the top', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }));
-  await page.getByRole('link', { name: 'Zur Startseite' }).click();
+  await page.getByRole('banner').getByRole('link', { name: 'Zur Startseite' }).click();
   await expect.poll(() => scrollY(page)).toBe(0);
 });
 

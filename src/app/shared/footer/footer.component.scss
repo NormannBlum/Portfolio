@@ -2,20 +2,15 @@
 
 .footer {
   @include dFlex($jc: space-between);
+  @include pageGutter;
   background-color: black;
   color: $main-bg-color;
-  padding: 0 4rem;
-  max-width: 1440px;
-  margin: 0 auto;
   height: 9rem;
   margin-top: -1px;
 
-  @media (max-width: 1024px) {
-    padding: 2rem;
-  }
-
-  @media (max-width: 768px) {
-    padding: 1rem;
+  :focus-visible {
+    outline: 3px solid $primary-hl-color;
+    outline-offset: 4px;
   }
 
   .footer-left {
