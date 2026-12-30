@@ -49,6 +49,20 @@
   }
 }
 
+/// Makes a small control easier to tap without changing how it looks. Its
+/// `::before` is an invisible area that reaches beyond the edges by `$inset`.
+///
+/// @param {List} $inset - Distances for `inset`, negative to grow.
+@mixin tapArea($inset) {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: $inset;
+  }
+}
+
 /// Styles for low screens in landscape: phones on their side, and desktop
 /// browsers at 200 % zoom.
 @mixin lowLandscape {

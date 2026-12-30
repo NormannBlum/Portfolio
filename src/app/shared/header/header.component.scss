@@ -32,7 +32,7 @@ header {
     font-weight: 700;
     font-size: 1rem;
     color: black;
-    position: relative;
+    @include tapArea(-12px -4px);
 
     @media (hover: hover) {
       &:not(.active):hover::after {
@@ -234,7 +234,7 @@ header {
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    img:hover {
+    a:hover img {
       transform: translateY(-1rem);
     }
   }

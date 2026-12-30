@@ -33,22 +33,27 @@
 
   .footer-right {
     @include dFlex($fd: column);
-    gap: 0.5rem;
+    gap: 0.875rem;
 
     .social-icons {
       display: flex;
       gap: 2rem;
 
       a {
+        @include tapArea(-10px);
         text-decoration: none;
         color: $main-bg-color;
 
         img {
+          display: block;
           width: 24px;
           height: 24px;
           transition: transform 0.3s ease;
+        }
 
-          &:hover {
+        // On the link and not on the icon, which would move away from the mouse.
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+          &:hover img {
             transform: translateY(-1rem);
           }
         }
@@ -62,8 +67,12 @@
       margin-top: 0.5rem;
       align-self: flex-end;
 
-      a:hover {
-        text-decoration: underline;
+      a {
+        @include tapArea(-12px -8px -13px);
+
+        &:hover {
+          text-decoration: underline;
+        }
       }
     }
   }
