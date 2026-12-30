@@ -33,11 +33,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     @include paper;
-    // Leaves room for the frame on both sides on small screens.
-    font-size: min(7.5vw, $h2-font-size);
     padding: 0 1rem;
-    text-align: center;
-    white-space: nowrap;
 
     @media (max-width: 576px) {
       padding: 0 0.5rem;
@@ -96,8 +92,12 @@
 // a finger touches the icon, and the animation should play there, too.
 .skill-item:hover > img,
 .skills-footer > img:hover {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: orbitBounceAnimation 0.3s forwards linear;
+  // Keep the animation outside of `@media`. Angular does not rename it in there
+  // in the production build, so it would not find its keyframes.
+  animation: orbitBounceAnimation 0.3s forwards linear;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 }
 

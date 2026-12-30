@@ -33,3 +33,31 @@ test('the mail endpoint cannot be reached from tests', async ({ page }) => {
 
   expect(result).toBe('blocked');
 });
+
+// Angular renames the keyframes of a component, but misses `animation` as the
+// first declaration inside `@media` once the build has removed the whitespace.
+// The animation then silently never runs, and only in the production build.
+test('every animation has its keyframes', async ({ page }) => {
+  await page.goto('/');
+
+  const missing = await page.evaluate(() => {
+    const used = new Set<string>();
+    const defined = new Set(['none']);
+    const collect = (rules: CSSRuleList) => {
+      for (const rule of rules) {
+        if (rule instanceof CSSKeyframesRule) {
+          defined.add(rule.name);
+          continue;
+        }
+        if (rule instanceof CSSStyleRule && rule.style.animationName) {
+          rule.style.animationName.split(', ').forEach((name) => used.add(name));
+        }
+        if ('cssRules' in rule) collect(rule.cssRules as CSSRuleList);
+      }
+    };
+    for (const sheet of document.styleSheets) collect(sheet.cssRules);
+    return [...used].filter((name) => !defined.has(name));
+  });
+
+  expect(missing).toEqual([]);
+});

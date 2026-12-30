@@ -10,7 +10,7 @@
 
   "header-component-links": {
     "aboutme": "About me",
-    "mySkills": "My skills",
+    "mySkills": "Skills",
     "portfolio": "Portfolio"
   },
 
@@ -27,7 +27,7 @@
   },
 
   "my-skills": {
-    "title": "My skills",
+    "title": "Skills",
     "info": {
       "question": "Don't see the skill you need?",
       "contact": "Contact me",
@@ -103,16 +103,16 @@
       "email": "Email:"
     },
     "hosting": {
-      "title": "Hosting and server log files",
+      "title": "Hosting",
       "text1": "The website is hosted on servers of ALL-INKL.COM – Neue Medien Münnich, owner René Münnich, Hauptstraße 68, 02742 Friedersdorf, Germany. My emails are also handled by this provider.",
-      "text2": "When you open the website, your browser automatically transmits technical data that the server can store in log files: IP address, date and time, page opened, page visited before, browser, and operating system.",
-      "text3": "This data is needed to deliver the website and to detect faults and attacks. This is my legitimate interest (Art. 6 para. 1 lit. f GDPR). I do not combine it with other data. Log files are only kept for as long as secure operation requires.",
+      "text2": "When you open the website, your browser automatically transmits technical data to the server, for example your IP address, the page opened, your browser, and your operating system. This data is needed to deliver the website and to operate it securely. This is my legitimate interest (Art. 6 para. 1 lit. f GDPR).",
+      "text3": "I have switched off the storage of visits in log files at my hosting provider. Independently of this, the provider may process data for a short time to fend off attacks.",
       "text4": "You can find more in the",
       "link": "privacy information of All-Inkl (German)"
     },
     "contact": {
       "title": "Contact form and email",
-      "text1": "When you submit the contact form, I process your name, your email address, and your message. The data is transmitted in encrypted form and delivered to me as an email. I only use it to handle your inquiry. Nobody receives it except my hosting provider, which handles the emails.",
+      "text1": "When you submit the contact form, I process your name, your email address, and your message. The data is transmitted in encrypted form and delivered to me as an email. I only use it to handle your inquiry. Nobody receives it except my hosting provider and its technical service provider, which handle the emails.",
       "text2": "The legal basis is your consent, which you give before submitting the form (Art. 6 para. 1 lit. a GDPR). You can withdraw it at any time by sending me an email. Processing carried out before the withdrawal remains lawful.",
       "text3": "If you send me an email directly, I also process your data to handle your inquiry. The legal basis is then my legitimate interest in answering inquiries (Art. 6 para. 1 lit. f GDPR). If it concerns a contract or its preparation, the legal basis is Art. 6 para. 1 lit. b GDPR.",
       "text4": "You are not obliged to give me any data. Without it, however, I cannot reply to you. I delete it as soon as your inquiry has been dealt with and no statutory retention periods apply."

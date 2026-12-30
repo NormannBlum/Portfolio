@@ -162,9 +162,12 @@ header {
   background-position: left 0px bottom 0px;
   padding-left: 16px;
 
-  @media (hover: hover) {
-    &:hover {
-      animation: link-hover-animation 0.15s ease-in-out forwards;
+  // Keep the animation outside of `@media`, see skills.component.scss.
+  &:hover {
+    animation: link-hover-animation 0.15s ease-in-out forwards;
+
+    @media (hover: none) {
+      animation: none;
     }
   }
 }

@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { VIEWPORTS } from './viewports';
 
@@ -57,15 +57,19 @@ test('every row is full and centered, and nothing sticks out', async ({ page }) 
   }
 });
 
+/** Counts running animations. The name alone is also set if its keyframes are missing. */
+const countAnimations = (icon: Locator) =>
+  icon.evaluate((element) => element.getAnimations().length);
+
 test('icon moves on hover, but not with reduced motion', async ({ page }) => {
   await page.goto('/');
   const icon = page.locator('.skill-item img').first();
 
   await icon.hover();
-  await expect(icon).not.toHaveCSS('animation-name', 'none');
+  await expect.poll(() => countAnimations(icon)).toBe(1);
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(icon).toHaveCSS('animation-name', 'none');
+  await expect.poll(() => countAnimations(icon)).toBe(0);
 });
 
 test.describe('on touch devices', () => {
@@ -77,8 +81,8 @@ test.describe('on touch devices', () => {
 
     await page.goto('/');
     const icon = page.locator('.skill-item img').first();
-    await expect(icon).toHaveCSS('animation-name', 'none');
+    expect(await countAnimations(icon)).toBe(0);
     await icon.tap();
-    await expect(icon).not.toHaveCSS('animation-name', 'none');
+    await expect.poll(() => countAnimations(icon)).toBe(1);
   });
 });

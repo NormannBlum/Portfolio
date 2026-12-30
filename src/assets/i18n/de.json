@@ -10,7 +10,7 @@
 
   "header-component-links": {
     "aboutme": "Über mich",
-    "mySkills": "Meine Skills",
+    "mySkills": "Skills",
     "portfolio": "Portfolio"
   },
 
@@ -27,7 +27,7 @@
   },
 
   "my-skills": {
-    "title": "Meine Skills",
+    "title": "Skills",
     "info": {
       "question": "Fehlt etwas?",
       "contact": "Schreiben Sie mir,",
@@ -103,16 +103,16 @@
       "email": "E-Mail:"
     },
     "hosting": {
-      "title": "Hosting und Server-Logfiles",
+      "title": "Hosting",
       "text1": "Die Website liegt auf Servern von ALL-INKL.COM – Neue Medien Münnich, Inhaber René Münnich, Hauptstraße 68, 02742 Friedersdorf. Auch meine E-Mails laufen über diesen Anbieter.",
-      "text2": "Beim Aufruf übermittelt Ihr Browser automatisch technische Daten, die der Server in Logfiles speichern kann: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, zuvor besuchte Seite sowie Browser und Betriebssystem.",
-      "text3": "Diese Daten sind nötig, um die Website auszuliefern sowie Störungen und Angriffe zu erkennen. Darin liegt mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO). Ich führe sie nicht mit anderen Daten zusammen. Logfiles werden nur so lange aufbewahrt, wie es für den sicheren Betrieb erforderlich ist.",
+      "text2": "Beim Aufruf übermittelt Ihr Browser automatisch technische Daten an den Server, zum Beispiel Ihre IP-Adresse, die aufgerufene Seite sowie Browser und Betriebssystem. Diese Daten sind nötig, um die Website auszuliefern und sicher zu betreiben. Darin liegt mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).",
+      "text3": "Die Speicherung von Zugriffen in Logfiles habe ich bei meinem Hosting-Anbieter abgeschaltet. Unabhängig davon kann der Anbieter Daten kurzzeitig verarbeiten, um Angriffe abzuwehren.",
       "text4": "Mehr dazu steht in den",
       "link": "Datenschutzhinweisen von All-Inkl"
     },
     "contact": {
       "title": "Kontaktformular und E-Mail",
-      "text1": "Wenn Sie das Kontaktformular absenden, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht. Die Angaben werden verschlüsselt übertragen und mir als E-Mail zugestellt. Ich verwende sie nur, um Ihre Anfrage zu bearbeiten. Außer meinem Hosting-Anbieter, über den die E-Mails laufen, erhält sie niemand.",
+      "text1": "Wenn Sie das Kontaktformular absenden, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht. Die Angaben werden verschlüsselt übertragen und mir als E-Mail zugestellt. Ich verwende sie nur, um Ihre Anfrage zu bearbeiten. Außer meinem Hosting-Anbieter und dessen technischem Dienstleister, über die die E-Mails laufen, erhält sie niemand.",
       "text2": "Rechtsgrundlage ist Ihre Einwilligung, die Sie vor dem Absenden erteilen (Art. 6 Abs. 1 lit. a DSGVO). Sie können sie jederzeit mit einer E-Mail an mich widerrufen. Die Verarbeitung bis zum Widerruf bleibt rechtmäßig.",
       "text3": "Wenn Sie mir direkt eine E-Mail schreiben, verarbeite ich Ihre Angaben ebenfalls, um Ihre Anfrage zu bearbeiten. Rechtsgrundlage ist dann mein berechtigtes Interesse, Anfragen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Geht es um einen Vertrag oder dessen Vorbereitung, ist es Art. 6 Abs. 1 lit. b DSGVO.",
       "text4": "Sie sind nicht verpflichtet, mir Daten zu geben. Ohne Ihre Angaben kann ich Ihnen aber nicht antworten. Ich lösche sie, sobald Ihre Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen."
