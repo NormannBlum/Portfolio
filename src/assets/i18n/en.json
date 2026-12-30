@@ -76,11 +76,11 @@
   },
 
   "legalnotice": {
-    "title": "Imprint",
+    "title": "Legal notice",
     "legal": "Information according to § 5 DDG",
     "contact": {
       "title": "Contact",
-      "phone": "Phone: +49 176 55730283"
+      "email": "Email:"
     }
   },
 

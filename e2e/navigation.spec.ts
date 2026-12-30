@@ -87,7 +87,7 @@ test('every page has its own title in the current language', async ({ page }) =>
   await expect(page).toHaveTitle('Impressum | Normann Blum');
 
   await page.getByRole('button', { name: 'EN', exact: true }).click();
-  await expect(page).toHaveTitle('Imprint | Normann Blum');
+  await expect(page).toHaveTitle('Legal notice | Normann Blum');
 
   await page.goto('/policy');
   await expect(page).toHaveTitle('Privacy Policy | Normann Blum');

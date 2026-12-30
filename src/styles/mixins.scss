@@ -70,3 +70,34 @@
     @content;
   }
 }
+
+/// Readable text column for the legal pages. The heading and the text start at
+/// the same left edge.
+@mixin legalText {
+  line-height: 1.6;
+  font-size: 1.0625rem;
+  overflow-wrap: break-word;
+
+  h1 {
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-family: Overpass;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    line-height: 1.3;
+    color: $primary-hl-color;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+
+    &:focus-visible {
+      outline: 3px solid $primary-hl-color;
+      outline-offset: 4px;
+    }
+  }
+}
