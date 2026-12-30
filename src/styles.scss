@@ -23,7 +23,6 @@ body {
   position: relative;
   background-color: $main-bg-color;
   font-family: "Overpass";
-  overflow-x: hidden;
 
   // Stops the page behind the open menu from scrolling on touch devices. With a
   // mouse, `overscroll-behavior` does this. Hiding the scrollbar there would make

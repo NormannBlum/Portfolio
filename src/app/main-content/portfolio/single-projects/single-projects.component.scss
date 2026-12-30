@@ -117,7 +117,7 @@ $image-height: $image-width * 0.5625; // 16:9
   }
 
   h3 {
-    font-size: 2.75rem;
+    font-size: min(12vw, 2.75rem);
     font-weight: 800;
   }
 
