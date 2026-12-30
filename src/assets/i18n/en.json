@@ -61,13 +61,16 @@
       "email": "Your email",
       "message": "Your message",
       "error-name": "Your name is required",
-      "error-email": "Your email is required",
+      "error-email": "A valid email is required",
       "error-message": "Your message is empty",
       "policy1": "I've read the",
       "policy2": "privacy policy",
       "policy3": "and agree to the processing of my data as outlined.",
       "send-button": "Say hello ;)",
-      "success-message": "Message sent successfully!"
+      "error-privacy": "Your consent is required",
+      "sending": "Sending …",
+      "success-message": "Message sent successfully!",
+      "send-error": "Sorry, that did not work. Please try again or write to me directly:"
     }
   },
 
