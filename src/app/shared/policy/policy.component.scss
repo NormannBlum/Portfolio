@@ -20,3 +20,20 @@ h2 {
   font-family: Overpass;
   color: $primary-hl-color;
 }
+
+h3 {
+  margin-top: 1.5rem;
+}
+
+h4 {
+  margin-top: 1rem;
+}
+
+p {
+  // Lines longer than this are hard to read.
+  max-width: 44rem;
+
+  & + p {
+    margin-top: 0.5rem;
+  }
+}
