@@ -12,11 +12,11 @@
 
       <div class="about-me-details">
         <div class="detail-item">
-          <img src="assets/icon/house.png" alt="House icon" />
+          <img src="assets/icon/house.png" alt="" />
           <span>{{ "about-me.info.location" | translate }}</span>
         </div>
         <div class="detail-item">
-          <img src="assets/icon/laptop.png" alt="Laptop icon" />
+          <img src="assets/icon/laptop.png" alt="" />
           <span>{{ "about-me.info.remote" | translate }}</span>
         </div>
       </div>
@@ -30,7 +30,10 @@
     </div>
 
     <div class="about-me-image">
-      <img src="../../../assets/img/portrait.jpg" alt="Your profile picture" />
+      <img
+        src="../../../assets/img/portrait.jpg"
+        [alt]="'about-me.portrait' | translate"
+      />
     </div>
   </div>
 </section>
