@@ -11,6 +11,15 @@ import { ScrollRevealDirective } from './scroll-reveal.directive';
 })
 class HostComponent {}
 
+/** Host whose reveal area is empty, so the element never counts as visible. */
+@Component({
+  imports: [ScrollRevealDirective],
+  template: `<div class="target" appScrollReveal revealMargin="0px 0px -100% 0px" [revealThreshold]="1">
+    content
+  </div>`,
+})
+class EmptyAreaHostComponent {}
+
 describe('ScrollRevealDirective', () => {
   let fixture: ComponentFixture<HostComponent>;
   let target: HTMLElement;
@@ -40,10 +49,9 @@ describe('ScrollRevealDirective', () => {
   });
 
   it('does not reveal the element outside the area set by the margin', async () => {
-    const directive = fixture.debugElement.children[0].injector.get(ScrollRevealDirective);
-    directive.revealMargin = '0px 0px -100% 0px';
-    directive.revealThreshold = 1;
-    fixture.detectChanges();
+    const emptyArea = TestBed.createComponent(EmptyAreaHostComponent);
+    const target = emptyArea.nativeElement.querySelector('.target');
+    emptyArea.detectChanges();
 
     await new Promise((resolve) => setTimeout(resolve, 200));
 

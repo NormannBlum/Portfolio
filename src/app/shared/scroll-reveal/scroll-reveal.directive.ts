@@ -2,7 +2,8 @@ import {
   AfterViewInit,
   Directive,
   ElementRef,
-  Input,
+  inject,
+  input,
   OnDestroy,
 } from '@angular/core';
 
@@ -27,26 +28,22 @@ export class ScrollRevealDirective implements AfterViewInit, OnDestroy {
   /** CSS class applied to the host element once it has become visible. */
   private static readonly VISIBLE_CLASS = 'is-visible';
 
+  private elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+
   /** Fraction of the element that must be visible before it is revealed (0 to 1). */
-  @Input() revealThreshold = 0.35;
+  readonly revealThreshold = input(0.35);
 
   /**
    * Grows or shrinks the area of the screen that counts as visible, written like a
    * CSS margin. `-20% 0px` leaves out the top and bottom fifth.
    */
-  @Input() revealMargin = '0px';
+  readonly revealMargin = input('0px');
 
   /** Whether the element is revealed only once instead of on every re-entry. */
-  @Input() revealOnce = true;
+  readonly revealOnce = input(true);
 
   /** Observer watching the host element, absent when the reveal happened immediately. */
   private observer?: IntersectionObserver;
-
-  /**
-   * Creates an instance of ScrollRevealDirective.
-   * @param elementRef Reference to the host element the directive is applied to.
-   */
-  constructor(private elementRef: ElementRef<HTMLElement>) {}
 
   /**
    * Starts observing the host element, or reveals it immediately when animating
@@ -60,7 +57,7 @@ export class ScrollRevealDirective implements AfterViewInit, OnDestroy {
 
     this.observer = new IntersectionObserver(
       (entries) => this.handleIntersection(entries),
-      { threshold: this.revealThreshold, rootMargin: this.revealMargin }
+      { threshold: this.revealThreshold(), rootMargin: this.revealMargin() }
     );
     this.observer.observe(this.elementRef.nativeElement);
   }
@@ -80,10 +77,10 @@ export class ScrollRevealDirective implements AfterViewInit, OnDestroy {
     for (const entry of entries) {
       if (entry.isIntersecting) {
         this.setRevealed(true);
-        if (this.revealOnce) {
+        if (this.revealOnce()) {
           this.observer?.disconnect();
         }
-      } else if (!this.revealOnce) {
+      } else if (!this.revealOnce()) {
         this.setRevealed(false);
       }
     }
