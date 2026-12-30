@@ -14,6 +14,4 @@ import { ScrollRevealDirective } from '../scroll-reveal/scroll-reveal.directive'
     templateUrl: './arrow-animation-left.component.html',
     styleUrl: './arrow-animation-left.component.scss'
 })
-export class ArrowAnimationLeftComponent {
-
-}
+export class ArrowAnimationLeftComponent {}

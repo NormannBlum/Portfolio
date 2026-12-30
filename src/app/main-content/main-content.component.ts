@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { HeroComponent } from './hero/hero.component';
 import { AboutmeComponent } from './aboutme/aboutme.component';
 import { SkillsComponent } from './skills/skills.component';
@@ -18,7 +17,6 @@ import { ArrowAnimationLeftComponent } from '../shared/arrow-animation-left/arro
 @Component({
     selector: 'app-main-content',
     imports: [
-        CommonModule,
         HeroComponent,
         AboutmeComponent,
         SkillsComponent,

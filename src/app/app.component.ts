@@ -1,5 +1,4 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './shared/header/header.component';
 import { FooterComponent } from './shared/footer/footer.component';
@@ -9,7 +8,6 @@ import { LanguageService } from './shared/language/language.service';
 @Component({
     selector: 'app-root',
     imports: [
-        CommonModule,
         RouterOutlet,
         HeaderComponent,
         FooterComponent,
@@ -19,9 +17,7 @@ import { LanguageService } from './shared/language/language.service';
     styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  title = 'portfolio';
-
-  constructor(languageService: LanguageService) {
-    languageService.init();
+  constructor() {
+    inject(LanguageService).init();
   }
 }
