@@ -5,36 +5,14 @@
       {{ "portfolio.description.headline" | translate }}
     </p>
     <div>
-      <app-single-projects
-        [projectNumber]="'01/03'"
-        [projectTitle]="'El Pollo Loco'"
-        [projectSkills]="'JavaScript | HTML | CSS'"
-        [projectDescription]="'portfolio.description.el-pollo-loco' | translate"
-        [projectImage]="'./assets/img/elpolloloco.png'"
-        [projectGithub]="'https://github.com/NormannBlum/ElPolloLoco'"
-        [projectLink]="'https://elpolloloco.normann-blum.de/'"
-      ></app-single-projects>
-
-      <app-single-projects
-        [projectNumber]="'02/03'"
-        [projectTitle]="'Join'"
-        [projectSkills]="'Angular | TypeScript | HTML | CSS | Firebase'"
-        [projectDescription]="'portfolio.description.join' | translate"
-        [projectImage]="'./assets/img/join.jpg'"
-        [projectGithub]="'https://github.com/NormannBlum/Join'"
-        [projectLink]="'https://join.normann-blum.de/'"
-        [reverseLayout]="true"
-      ></app-single-projects>
-
-      <app-single-projects
-        [projectNumber]="'03/03'"
-        [projectTitle]="'Pokédex'"
-        [projectSkills]="'JavaScript | HTML | CSS | Api'"
-        [projectDescription]="'portfolio.description.pokedex' | translate"
-        [projectImage]="'./assets/img/pokedex.png'"
-        [projectGithub]="'https://github.com/NormannBlum/Pokedex'"
-        [projectLink]="'https://pokedex.normann-blum.de/'"
-      ></app-single-projects>
+      @for (project of projects; track project.title) {
+        <app-single-projects
+          [project]="project"
+          [position]="$index + 1"
+          [total]="$count"
+          [reverseLayout]="$odd"
+        />
+      }
     </div>
   </div>
 </section>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="42" height="72" viewBox="0 0 42 72">
+  <defs>
+    <!-- Round metal wire, lit from the left -->
+    <linearGradient id="metal">
+      <stop offset="0" stop-color="#4a4842"/>
+      <stop offset=".2" stop-color="#a5a196"/>
+      <stop offset=".4" stop-color="#fffef9"/>
+      <stop offset=".62" stop-color="#b4b0a4"/>
+      <stop offset="1" stop-color="#35332f"/>
+    </linearGradient>
+    <!-- The wire bends away at the top and disappears in the hole below -->
+    <linearGradient id="bend" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".55"/>
+      <stop offset=".12" stop-color="#000" stop-opacity=".08"/>
+      <stop offset=".22" stop-color="#fff" stop-opacity=".25"/>
+      <stop offset=".4" stop-color="#000" stop-opacity="0"/>
+      <stop offset=".78" stop-color="#000" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".9"/>
+    </linearGradient>
+    <filter id="blur" x="-1" y="-.2" width="3" height="1.4"><feGaussianBlur stdDeviation="1.5"/></filter>
+  </defs>
+  <!-- Back half of the loops, behind the paper -->
+  <g fill="none" stroke="#5b5850" stroke-width="3">
+    <path d="M15 14C15 3 20.500 3 20.500 14V33"/>
+    <path d="M26 14C26 3 31.500 3 31.500 14V33"/>
+  </g>
+  <!-- Punched hole: dark, with a lit lower edge -->
+  <rect x="8" y="48" width="26" height="15" rx="3.500" fill="#000"/>
+  <path d="M8.500 57v2.500a3.500 3.500 0 0 0 3.500 3.500h18a3.500 3.500 0 0 0 3.500-3.500V57" fill="none" stroke="#fffcf3" stroke-opacity=".5"/>
+  <!-- Shadow of the wire on the paper -->
+  <g filter="url(#blur)" opacity=".9">
+    <rect x="16" y="35" width="5" height="14"/>
+    <rect x="27" y="35" width="5" height="14"/>
+  </g>
+  <!-- Front half of the loops -->
+  <g fill="url(#metal)">
+    <path d="M11.500 11.500C11.500 6 13.500 4 16 4c1.800 0 2.800 1 3.300 2.400C18 6.800 17.500 9 17.500 12v44a3 3 0 0 1-6 0z"/>
+    <path d="M22.500 11.500C22.500 6 24.500 4 27 4c1.800 0 2.800 1 3.300 2.400C29 6.800 28.500 9 28.500 12v44a3 3 0 0 1-6 0z"/>
+  </g>
+  <g fill="url(#bend)">
+    <path d="M11.500 11.500C11.500 6 13.500 4 16 4c1.800 0 2.800 1 3.300 2.400C18 6.800 17.500 9 17.500 12v44a3 3 0 0 1-6 0z"/>
+    <path d="M22.500 11.500C22.500 6 24.500 4 27 4c1.800 0 2.800 1 3.300 2.400C29 6.800 28.500 9 28.500 12v44a3 3 0 0 1-6 0z"/>
+  </g>
+</svg>

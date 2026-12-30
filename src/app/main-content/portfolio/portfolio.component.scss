@@ -8,12 +8,22 @@
   max-width: 1440px;
   margin: 0 auto;
 
+  @media (max-width: $bp-desktop) {
+    padding: 0 2rem;
+  }
+
+  @media (max-width: $bp-tablet) {
+    padding: 0;
+  }
+
   > h2 {
     margin-bottom: 2rem;
   }
 }
 
 .portfolio-content {
+  width: 100%;
+
   > p {
     margin: 2rem;
     text-align: center;

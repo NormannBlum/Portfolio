@@ -1,75 +1,60 @@
 <section class="policy">
   <h1>{{ "policy.title" | translate }}</h1>
+  <p>{{ "policy.updated" | translate }}</p>
 
-  <h2>{{ "policy.sections.1.title" | translate }}</h2>
-  <h3>{{ "policy.sections.1.general.title" | translate }}</h3>
-  <p>{{ "policy.sections.1.general.text" | translate }}</p>
+  <h2>{{ "policy.summary.title" | translate }}</h2>
+  <p>{{ "policy.summary.text1" | translate }}</p>
+  <p>{{ "policy.summary.text2" | translate }}</p>
 
-  <h3>{{ "policy.sections.1.data_collection.title" | translate }}</h3>
-
-  <h4>
-    {{ "policy.sections.1.data_collection.responsible.title" | translate }}
-  </h4>
-  <p>{{ "policy.sections.1.data_collection.responsible.text" | translate }}</p>
-
-  <h4>{{ "policy.sections.1.data_collection.how_data.title" | translate }}</h4>
-  <p>{{ "policy.sections.1.data_collection.how_data.text1" | translate }}</p>
-  <p>{{ "policy.sections.1.data_collection.how_data.text2" | translate }}</p>
-
-  <h4>{{ "policy.sections.1.data_collection.usage.title" | translate }}</h4>
-  <p>{{ "policy.sections.1.data_collection.usage.text" | translate }}</p>
-
-  <h4>{{ "policy.sections.1.data_collection.rights.title" | translate }}</h4>
-  <p>{{ "policy.sections.1.data_collection.rights.text1" | translate }}</p>
-  <p>{{ "policy.sections.1.data_collection.rights.text2" | translate }}</p>
-  <p>{{ "policy.sections.1.data_collection.rights.text3" | translate }}</p>
-  <p>{{ "policy.sections.1.data_collection.rights.text4" | translate }}</p>
-  <p>{{ "policy.sections.1.data_collection.rights.text5" | translate }}</p>
-
-  <h2>{{ "policy.sections.2.title" | translate }}</h2>
-  <p>{{ "policy.sections.2.provider.text1" | translate }}</p>
-  <h3>{{ "policy.sections.2.provider.name" | translate }}</h3>
+  <h2>{{ "policy.controller.title" | translate }}</h2>
+  <p>{{ "policy.controller.text" | translate }}</p>
   <p>
-    {{ "policy.sections.2.provider.text2" | translate }}
-    <a
-      href="https://all-inkl.com/datenschutzinformationen/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {{ "policy.sections.2.provider.link" | translate }} </a
-    >.
+    Normann Blum<br />
+    Eduard-Lucas-Str. 59<br />
+    45131 Essen
   </p>
-  <p>{{ "policy.sections.2.provider.text3" | translate }}</p>
+  <p>
+    {{ "policy.controller.email" | translate }}
+    <a href="mailto:kontakt@normann-blum.de">kontakt&#64;normann-blum.de</a>
+  </p>
 
-  <h2>{{ "policy.sections.3.title" | translate }}</h2>
-  <h3>{{ "policy.sections.3.privacy.title" | translate }}</h3>
-  <p>{{ "policy.sections.3.privacy.text1" | translate }}</p>
-  <p>{{ "policy.sections.3.privacy.text2" | translate }}</p>
-  <p>{{ "policy.sections.3.privacy.text3" | translate }}</p>
+  <h2>{{ "policy.hosting.title" | translate }}</h2>
+  <p>{{ "policy.hosting.text1" | translate }}</p>
+  <p>{{ "policy.hosting.text2" | translate }}</p>
+  <p>{{ "policy.hosting.text3" | translate }}</p>
+  <p>
+    {{ "policy.hosting.text4" | translate }}
+    <a href="https://all-inkl.com/datenschutzinformationen/" target="_blank" rel="noopener noreferrer">{{
+      "policy.hosting.link" | translate
+    }}</a>.
+  </p>
 
-  <h3>{{ "policy.sections.3.responsible.title" | translate }}</h3>
-  <p>{{ "policy.sections.3.responsible.text1" | translate }}</p>
-  <p>{{ "policy.sections.3.responsible.address" | translate }}</p>
-  <p>{{ "policy.sections.3.responsible.contact" | translate }}</p>
-  <p>{{ "policy.sections.3.responsible.text2" | translate }}</p>
+  <h2>{{ "policy.contact.title" | translate }}</h2>
+  <p>{{ "policy.contact.text1" | translate }}</p>
+  <p>{{ "policy.contact.text2" | translate }}</p>
+  <p>{{ "policy.contact.text3" | translate }}</p>
+  <p>{{ "policy.contact.text4" | translate }}</p>
 
-  <h3>{{ "policy.sections.3.storage_duration.title" | translate }}</h3>
-  <p>{{ "policy.sections.3.storage_duration.text" | translate }}</p>
+  <h2>{{ "policy.language.title" | translate }}</h2>
+  <p>{{ "policy.language.text" | translate }}</p>
 
-  <h3>{{ "policy.sections.3.legal_basis.title" | translate }}</h3>
-  <p>{{ "policy.sections.3.legal_basis.text" | translate }}</p>
+  <h2>{{ "policy.rights.title" | translate }}</h2>
+  <p>{{ "policy.rights.text1" | translate }}</p>
+  <ul>
+    @for (right of "policy.rights.items" | translate; track right) {
+      <li>{{ right }}</li>
+    }
+  </ul>
+  <p>
+    {{ "policy.rights.text2" | translate }}
+    <a href="https://www.ldi.nrw.de/" target="_blank" rel="noopener noreferrer">{{
+      "policy.rights.link" | translate
+    }}</a>.
+  </p>
 
-  <h3>{{ "policy.sections.3.recipients.title" | translate }}</h3>
-  <p>{{ "policy.sections.3.recipients.text" | translate }}</p>
-
-  <h2>{{ "policy.sections.4.title" | translate }}</h2>
-  <h3>{{ "policy.sections.4.contact_form.title" | translate }}</h3>
-  <p>{{ "policy.sections.4.contact_form.text1" | translate }}</p>
-  <p>{{ "policy.sections.4.contact_form.text2" | translate }}</p>
-  <p>{{ "policy.sections.4.contact_form.text3" | translate }}</p>
-
-  <h3>{{ "policy.sections.4.email_phone.title" | translate }}</h3>
-  <p>{{ "policy.sections.4.email_phone.text1" | translate }}</p>
-  <p>{{ "policy.sections.4.email_phone.text2" | translate }}</p>
-  <p>{{ "policy.sections.4.email_phone.text3" | translate }}</p>
+  <!-- Art. 21 (4) GDPR: this right has to stand apart from the other information. -->
+  <div class="objection">
+    <h2>{{ "policy.objection.title" | translate }}</h2>
+    <p>{{ "policy.objection.text" | translate }}</p>
+  </div>
 </section>

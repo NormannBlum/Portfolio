@@ -1,0 +1,35 @@
+@use "./../../../styles/index" as *;
+
+// Covers the whole page behind the content, so the glow cannot make it longer.
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  // Makes the page width available as `100cqw`.
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.glow {
+  --radius: #{$dot-spacing * 2.5};
+
+  @include dotGrid($primary-hl-color);
+  position: absolute;
+  top: calc(var(--radius) * -1);
+  left: calc(var(--radius) * -1);
+  width: calc(var(--radius) * 2);
+  height: calc(var(--radius) * 2);
+  transform: translate(var(--x, 0), var(--y, 0));
+  // Moves the pattern against the element, so the dots stay on the page grid.
+  background-position: calc(var(--radius) - var(--x, 0px) + (100cqw - $dot-spacing) / 2)
+    calc(var(--radius) - var(--y, 0px) + $dot-offset);
+  mask-image: radial-gradient(circle closest-side, black, transparent);
+  opacity: 0;
+  transition: opacity 0.9s ease-in-out;
+
+  &.is-visible {
+    opacity: 1;
+    transition: opacity 0.3s $ease-out;
+  }
+}

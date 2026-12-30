@@ -1,39 +1,55 @@
 @use "./../../../styles/index" as *;
 
+// Headline, address and arrow each have their own grid area, so they can never
+// overlap. If a screen is too low for all three, the section grows instead.
 .hero {
-  position: relative;
-  @include dFlex($jc: space-between, $fd: column);
-  height: calc(100vh - 72px);
-  padding: 0 4rem;
-  max-width: 1440px;
-  margin: 0 auto;
+  @include pageGutter;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "headline headline headline"
+    "email    .        scroll";
+  min-height: calc(100vh - #{$header-height});
+  // `svh` is the height with all browser bars visible, so the address and the
+  // arrow are not hidden behind them on phones.
+  min-height: calc(100svh - #{$header-height});
+  padding-bottom: 2.5rem;
+
+  @include lowLandscape {
+    padding-bottom: 1rem;
+
+    @media (max-width: $bp-mobile-sm) {
+      grid-template-columns: 1fr;
+      grid-template-areas: "headline" "email" "scroll";
+      gap: 1rem;
+    }
+  }
 }
 
 .atf {
-  position: relative;
   @include dFlex($fd: column);
-  flex-grow: 1;
+  grid-area: headline;
+  min-width: 0;
 }
 
 h1 {
   font-weight: 800;
-  font-size: clamp(2rem, 10vw, 8rem);
+  // The height keeps the headline from filling the whole screen in landscape.
+  font-size: clamp(2rem, min(10vw, 16svh), 8rem);
   text-align: center;
   line-height: 1;
 }
 
 .subheadline-container {
   @include dFlex();
-  position: relative;
-  text-align: center;
-  gap: 2rem;
-  bottom: -0.5rem;
+  gap: clamp(1rem, 4vw, 2rem);
+  margin-top: 0.5rem;
+  max-width: 100%;
 
   > p {
     font-weight: 700;
     font-size: clamp(1.375rem, 4vw, 3rem);
-
-    text-align: center;
+    white-space: nowrap;
     color: $primary-hl-color;
   }
 }
@@ -44,75 +60,70 @@ h1 {
   height: 3px;
 }
 
-.cta {
-  @include dFlex($jc: space-between, $ai: flex-end);
-  position: relative;
-  margin-top: 1rem;
-  width: 100%;
-  height: 50%;
+.email-link,
+.scroll-down {
+  align-self: end;
+  font-size: clamp(20px, 3vw, 22px);
 }
 
+// `writing-mode` turns the text and the space it takes up. A rotation alone
+// would keep the horizontal space. The 180 degrees make it read upwards.
 .email-link {
-  position: absolute;
-  left: -6.5rem;
-  transform: rotate(-90deg);
-  font-size: $paragraph-font-size;
-  bottom: 10rem;
-  font-size: clamp(20px, 3vw, 22px);
+  grid-area: email;
+  justify-self: start;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+
+  @include lowLandscape {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
 }
 
-.scroll-down-container {
-  @include dFlex($fd: column);
-  position: absolute;
-  right: -2rem;
-  bottom: 6rem;
+.scroll-down {
+  @include dFlex($fd: column, $ai: flex-end);
+  grid-area: scroll;
+  gap: 1rem;
+
+  @include lowLandscape {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+
+    br {
+      display: none;
+    }
+  }
+}
+
+.scroll-down-arrow {
+  height: 160px;
   overflow: hidden;
-}
 
-.scroll-down-animation {
-  animation: arrow-down-slide 2s linear infinite;
-}
+  @include lowLandscape {
+    height: 100px;
+  }
 
-.scroll-down-text {
-  position: absolute;
-  right: 0rem;
-  bottom: 2rem;
-  margin: 0;
-  font-size: clamp(20px, 3vw, 22px);
+  // The image has wide transparent edges. This shows only the arrow itself.
+  img {
+    display: block;
+    width: 54px;
+    height: 100%;
+    object-fit: none;
+    object-position: 50% 100%;
+    animation: arrow-down-slide 2s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
 }
 
 @keyframes arrow-down-slide {
-  0% {
-    transform: translateY(-200px);
+  from {
+    transform: translateY(-110%);
   }
-  100% {
-    transform: translateY(200px);
-  }
-}
-
-@media (max-width: 1024px) {
-  .email-link {
-    left: -8.5rem;
-  }
-  .scroll-down-text {
-    right: -2rem;
-  }
-  .scroll-down-container {
-    right: -4rem;
+  to {
+    transform: translateY(110%);
   }
 }
-
-@media (max-width: 768px) {
-  .email-link {
-    left: -10.5rem;
-  }
-  .scroll-down-text {
-    right: -3rem;
-  }
-  .scroll-down-container {
-    right: -5rem;
-  }
-}
-
-// @media (max-width: 480px) {
-// }

@@ -8,66 +8,78 @@
   </div>
 
   <div class="form-wrapper">
-    <form (ngSubmit)="onSubmit(contactForm)" #contactForm="ngForm">
+    <form
+      #contactForm="ngForm"
+      #formElement
+      (ngSubmit)="onSubmit(contactForm, formElement)"
+      (input)="clearStatus()"
+    >
       <div class="form-field">
+        <label for="name">{{ "contact.contact-form.name" | translate }}</label>
         <input
           #name="ngModel"
-          minlength="2"
           [(ngModel)]="contactData.name"
           type="text"
           id="name"
           name="name"
-          placeholder=""
+          autocomplete="name"
+          minlength="2"
+          maxlength="100"
+          placeholder=" "
           required
+          [attr.aria-invalid]="name.invalid && name.touched"
+          [attr.aria-describedby]="name.invalid && name.touched ? 'name-error' : null"
         />
-        <span>{{ "contact.contact-form.name" | translate }}</span>
       </div>
-
-      @if (!name.valid && name.touched && !name.disabled) {
-      <p class="form-error">
-        {{ "contact.contact-form.error-name" | translate }}
+      <p class="form-error" id="name-error">
+        @if (name.invalid && name.touched) {
+          {{ "contact.contact-form.error-name" | translate }}
+        }
       </p>
-      }
 
       <div class="form-field">
+        <label for="email">{{ "contact.contact-form.email" | translate }}</label>
         <input
           #email="ngModel"
           [(ngModel)]="contactData.email"
           type="email"
           id="email"
           name="email"
-          required
-          placeholder=""
+          autocomplete="email"
+          maxlength="254"
           pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+          placeholder=" "
+          required
+          [attr.aria-invalid]="email.invalid && email.touched"
+          [attr.aria-describedby]="email.invalid && email.touched ? 'email-error' : null"
         />
-        <span>{{ "contact.contact-form.email" | translate }}</span>
       </div>
-
-      @if (!email.valid && email.touched && !email.disabled) {
-      <p class="form-error">
-        {{ "contact.contact-form.error-email" | translate }}
+      <p class="form-error" id="email-error">
+        @if (email.invalid && email.touched) {
+          {{ "contact.contact-form.error-email" | translate }}
+        }
       </p>
-      }
 
       <div class="form-field">
+        <label for="message">{{ "contact.contact-form.message" | translate }}</label>
         <textarea
           #message="ngModel"
-          minlength="4"
-          maxlength="1000"
           [(ngModel)]="contactData.message"
           id="message"
           name="message"
-          placeholder=""
+          minlength="4"
+          maxlength="1000"
+          placeholder=" "
           required
+          [attr.aria-invalid]="message.invalid && message.touched"
+          [attr.aria-describedby]="message.invalid && message.touched ? 'message-error' : null"
         ></textarea>
-        <span>{{ "contact.contact-form.message" | translate }}</span>
       </div>
-
-      @if (!message.valid && message.touched && !message.disabled) {
-      <p class="form-error">
-        {{ "contact.contact-form.error-message" | translate }}
+      <p class="form-error" id="message-error">
+        @if (message.invalid && message.touched) {
+          {{ "contact.contact-form.error-message" | translate }}
+        }
       </p>
-      }
 
       <!-- Honeypot against spam bots: invisible to people and screen readers. -->
       <div class="hp-field" aria-hidden="true">
@@ -84,34 +96,51 @@
 
       <div class="privacy-checkbox">
         <input
+          #privacy="ngModel"
           type="checkbox"
           id="privacy"
           [(ngModel)]="contactData.privacy"
           name="privacy"
           required
+          [attr.aria-invalid]="privacy.invalid && privacy.touched"
+          [attr.aria-describedby]="privacy.invalid && privacy.touched ? 'privacy-error' : null"
         />
         <label for="privacy">
-          {{ "contact.contact-form.policy1" | translate
-          }}<a routerLink="/policy">{{
-            "contact.contact-form.policy2" | translate
-          }}</a
-          >{{ "contact.contact-form.policy3" | translate }}
+          {{ "contact.contact-form.policy1" | translate }}
+          <a routerLink="/policy">{{ "contact.contact-form.policy2" | translate }}</a>
+          {{ "contact.contact-form.policy3" | translate }}
         </label>
       </div>
-
-      @if (showSuccessMessage) {
-      <div class="success-toast">
-        <span>{{ "contact.contact-form.success-message" | translate }}</span>
-      </div>
-      }
+      <p class="form-error" id="privacy-error">
+        @if (privacy.invalid && privacy.touched) {
+          {{ "contact.contact-form.error-privacy" | translate }}
+        }
+      </p>
 
       <div class="form-actions">
-        <button
-          type="submit"
-          [disabled]="!contactForm.valid || !contactData.privacy"
-        >
-          {{ "contact.contact-form.send-button" | translate }}
+        <button type="submit" [attr.aria-disabled]="status() === 'sending'">
+          {{
+            (status() === "sending"
+              ? "contact.contact-form.sending"
+              : "contact.contact-form.send-button"
+            ) | translate
+          }}
         </button>
+      </div>
+
+      <!-- Always in the page, so screen readers announce every change. -->
+      <div class="form-status" role="status">
+        @switch (status()) {
+          @case ("success") {
+            <p class="success">{{ "contact.contact-form.success-message" | translate }}</p>
+          }
+          @case ("error") {
+            <p class="error">
+              {{ "contact.contact-form.send-error" | translate }}
+              <a href="mailto:kontakt@normann-blum.de">kontakt&#64;normann-blum.de</a>
+            </p>
+          }
+        }
       </div>
     </form>
   </div>

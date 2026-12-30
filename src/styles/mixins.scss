@@ -1,6 +1,103 @@
+@use "variables" as *;
+
 @mixin dFlex($fd: row, $jc: center, $ai: center) {
   display: flex;
   flex-direction: $fd;
   justify-content: $jc;
   align-items: $ai;
+}
+
+/// Dot grid of the notebook background.
+///
+/// @param {Color} $color - Color of the dots.
+/// @param {Bool} $paper - Whether to add the paper texture below the dots.
+@mixin dotGrid($color, $paper: false) {
+  $dots: radial-gradient(
+    circle,
+    $color calc($dot-size / 2 - 0.5px),
+    transparent calc($dot-size / 2 + 0.5px)
+  );
+
+  @if $paper {
+    background-image: $dots, var(--paper);
+    background-size: $dot-spacing $dot-spacing, auto, auto;
+    background-position: 50% $dot-offset, 0 0, 0 0;
+  } @else {
+    background-image: $dots;
+    background-size: $dot-spacing $dot-spacing;
+    background-position: 50% $dot-offset;
+  }
+}
+
+/// Cream paper without dots, for elements that cover the page background.
+@mixin paper {
+  background-color: $main-bg-color;
+  background-image: var(--paper);
+}
+
+/// Horizontal page padding for full-width elements. On wide screens it grows so
+/// that the content stays within `$page-max-width`.
+@mixin pageGutter {
+  padding-inline: max(4rem, calc((100% - #{$page-max-width}) / 2 + 4rem));
+
+  @media (max-width: $bp-desktop) {
+    padding-inline: 2rem;
+  }
+
+  @media (max-width: $bp-tablet) {
+    padding-inline: 1rem;
+  }
+}
+
+/// Makes a small control easier to tap without changing how it looks. Its
+/// `::before` is an invisible area that reaches beyond the edges by `$inset`.
+///
+/// @param {List} $inset - Distances for `inset`, negative to grow.
+@mixin tapArea($inset) {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: $inset;
+  }
+}
+
+/// Styles for low screens in landscape: phones on their side, and desktop
+/// browsers at 200 % zoom.
+@mixin lowLandscape {
+  @media (orientation: landscape) and (max-height: $bp-low-height) {
+    @content;
+  }
+}
+
+/// Readable text column for the legal pages. The heading and the text start at
+/// the same left edge.
+@mixin legalText {
+  line-height: 1.6;
+  font-size: 1.0625rem;
+  overflow-wrap: break-word;
+
+  h1 {
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-family: Overpass;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    line-height: 1.3;
+    color: $primary-hl-color;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+
+    &:focus-visible {
+      outline: 3px solid $primary-hl-color;
+      outline-offset: 4px;
+    }
+  }
 }

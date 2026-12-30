@@ -1,4 +1,13 @@
 {
+  "meta": {
+    "description": "Normann Blum, Frontend-Entwickler aus Essen. Ausgewählte Projekte mit Angular, TypeScript und JavaScript."
+  },
+
+  "header": {
+    "menu": "Menü",
+    "home": "Zur Startseite"
+  },
+
   "header-component-links": {
     "aboutme": "Über mich",
     "mySkills": "Meine Skills",
@@ -7,6 +16,7 @@
 
   "about-me": {
     "title": "Über mich",
+    "portrait": "Porträt von Normann Blum",
     "info": {
       "description": "Ich bin leidenschaftlicher Frontend-Entwickler aus Essen. Spezialisiert bin ich darauf, die Visionen von Designern und die Konzepte von Unternehmen in voll funktionsfähige und ausgefeilte digitale Erlebnisse umzusetzen. Mit einer starken Mischung aus Kreativität, strukturiertem Denken und ausgeprägten Fähigkeiten in Organisation und Projektplanung verwandle ich Ideen in hochwertige Produkte, die echten Mehrwert bieten.",
       "detail": "Wenn Sie glauben, dass ich gut zu Ihrem Projekt passe, melden Sie sich gerne bei mir!",
@@ -17,7 +27,7 @@
   },
 
   "my-skills": {
-    "title": "My skills",
+    "title": "Meine Skills",
     "info": {
       "question": "Fehlt etwas?",
       "contact": "Schreiben Sie mir,",
@@ -27,19 +37,20 @@
 
   "portfolio": {
     "title": "Portfolio",
+    "open-project": "{{title}} im Browser öffnen",
     "description": {
-      "headline": "Hier finden Sie eine Auswahl meiner Arbeiten - Interagieren Sie den Projekten, um sich einen Überblick von meinen Fähigkeiten zu verschaffen.",
-      "el-pollo-loco": "Ein Jump'n'Run Spiel, welches auf einem objektorientierten Ansatz basiert. Hilf Pepe, Münzen und Tabasco-Salsa zu finden, um gegen die verrückte Henne zu kämpfen.",
+      "headline": "Hier finden Sie eine Auswahl meiner Arbeiten - Interagieren Sie mit den Projekten, um sich einen Überblick über meine Fähigkeiten zu verschaffen.",
+      "el-pollo-loco": "Ein Jump-and-Run-Spiel, welches auf einem objektorientierten Ansatz basiert. Hilf Pepe, Münzen und Tabasco-Salsa zu finden, um gegen die verrückte Henne zu kämpfen.",
       "join": "Ein Aufgabenmanager nach dem Vorbild des Kanban-Systems. Erstellen und organisieren Sie Aufgaben mit Hilfe von Drag-and-Drop-Funktionen, weisen Sie Benutzer und Kategorien zu.",
-      "pokedex": "Eine simple aufgebaute Bibliothek, basierend auf der PokéAPI, welche verschiedene Pokemon-Informationen bereitstellt und katalogisiert."
+      "pokedex": "Eine einfach aufgebaute Bibliothek, basierend auf der PokéAPI, welche verschiedene Pokémon-Informationen bereitstellt und katalogisiert."
     }
   },
 
   "references": {
     "title": "Referenzen",
-    "description": "Ich arbeite erfolgreich alleine, aber auch sehr gerne in einem Team. Hier sehen sie, was meine Kollegen über die Zusammenarbeit mit mir zu sagen haben.",
+    "description": "Ich arbeite erfolgreich alleine, aber auch sehr gerne in einem Team. Hier sehen Sie, was meine Kollegen über die Zusammenarbeit mit mir zu sagen haben.",
     "text1": "Normann zeichnete sich durch hervorragende Kommunikationsfähigkeiten aus. Er kommunizierte stets klar und offen und machte unsere Zusammenarbeit sowohl effizient als auch angenehm. Seine professionelle und freundliche Herangehensweise trug wesentlich zum Erfolg des Projekts bei. Vielen Dank für die großartige Arbeit.",
-    "text2": "Normann ist ein engagierter und zuverlässiger Teamkollege. Er erkannte eigenständig offene Aufgaben und stellte notwendigen Fragen, um das Team voranzubringen. Dabei achtete er sorgfältig auf die Gesamtaufgaben in dem er die Einhaltung unseres Kanban-Board konsequent bewahrte. Auch bei Fehlermeldungen oder Rückschlägen ließ er sich nicht aus der Ruhe bringen – er behielt den Spaß an der Arbeit und motivierte damit das ganze Team.",
+    "text2": "Normann ist ein engagierter und zuverlässiger Teamkollege. Er erkannte eigenständig offene Aufgaben und stellte notwendige Fragen, um das Team voranzubringen. Dabei achtete er sorgfältig auf die Gesamtaufgaben, indem er die Einhaltung unseres Kanban-Boards konsequent bewahrte. Auch bei Fehlermeldungen oder Rückschlägen ließ er sich nicht aus der Ruhe bringen – er behielt den Spaß an der Arbeit und motivierte damit das ganze Team.",
     "text3": "Normann hat in unserer Teamarbeit herausragende Leistungen erbracht. Er hat sein Wissen effektiv genutzt, um komplexe Probleme zu lösen und innovative Lösungen zu entwickeln und hat unser Projekt erheblich vorangebracht. Er arbeitet zudem sehr gut im Team, bringt wertvolle Ideen ein und unterstützt andere Teammitglieder tatkräftig. Seine Expertise und sein Engagement haben wesentlich zum Erfolg unseres Projekts beigetragen."
   },
 
@@ -50,119 +61,83 @@
       "name": "Ihr Name",
       "email": "Ihre E-Mail",
       "message": "Ihre Nachricht",
-      "error-name": "Ihre Name ist erforderlich",
-      "error-email": "Ihre E-Mail ist erforderlich",
+      "error-name": "Ihr Name ist erforderlich",
+      "error-email": "Gültige E-Mail erforderlich",
       "error-message": "Ihre Nachricht ist erforderlich",
       "policy1": "Ich habe die",
-      "policy2": "Datenschutzrichtlinie",
+      "policy2": "Datenschutzerklärung",
       "policy3": "gelesen und stimme der Verarbeitung meiner Daten wie beschrieben zu.",
       "send-button": "Sag Hallo ;)",
-      "success-message": "Das hat geklappt!"
+      "error-privacy": "Ihre Zustimmung ist erforderlich",
+      "sending": "Wird gesendet …",
+      "success-message": "Das hat geklappt!",
+      "send-error": "Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie mir direkt:"
     }
   },
 
   "legalnotice": {
     "title": "Impressum",
-    "legal": "Angaben gemäß § 5 TMG",
+    "legal": "Angaben gemäß § 5 DDG",
     "contact": {
       "title": "Kontakt",
-      "phone": "Telefon: +49 176 55730283"
+      "email": "E-Mail:"
     }
   },
 
   "footer": {
-    "legal": "Impressum"
+    "legal": "Impressum",
+    "privacy": "Datenschutz"
   },
 
   "policy": {
     "title": "Datenschutzerklärung",
-    "sections": {
-      "1": {
-        "title": "1. Datenschutz auf einen Blick",
-        "general": {
-          "title": "Allgemeine Hinweise",
-          "text": "Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können. Ausführliche Informationen zum Thema Datenschutz entnehmen Sie unserer unter diesem Text aufgeführten Datenschutzerklärung."
-        },
-        "data_collection": {
-          "title": "Datenerfassung auf dieser Website",
-          "responsible": {
-            "title": "Wer ist verantwortlich für die Datenerfassung auf dieser Website?",
-            "text": "Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten können Sie dem Abschnitt 'Hinweis zur verantwortlichen Stelle' in dieser Datenschutzerklärung entnehmen."
-          },
-          "how_data": {
-            "title": "Wie erfassen wir Ihre Daten?",
-            "text1": "Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen. Hierbei kann es sich z. B. um Daten handeln, die Sie in ein Kontaktformular eingeben.",
-            "text2": "Andere Daten werden automatisch oder nach Ihrer Einwilligung beim Besuch der Website durch unsere IT-Systeme erfasst. Das sind vor allem technische Daten (z. B. Internetbrowser, Betriebssystem oder Uhrzeit des Seitenaufrufs). Die Erfassung dieser Daten erfolgt automatisch, sobald Sie diese Website betreten."
-          },
-          "usage": {
-            "title": "Wofür nutzen wir Ihre Daten?",
-            "text": "Ein Teil der Daten wird erhoben, um eine fehlerfreie Bereitstellung der Website zu gewährleisten. Andere Daten können zur Analyse Ihres Nutzerverhaltens verwendet werden. Sofern über die Website Verträge geschlossen oder angebahnt werden können, werden die übermittelten Daten auch für Vertragsangebote, Bestellungen oder sonstige Auftragsanfragen verarbeitet."
-          },
-          "rights": {
-            "title": "Welche Rechte haben Sie bezüglich Ihrer Daten?",
-            "text": "You have the right at any time to receive information free of charge about the origin, recipient, and purpose of your stored personal data. You also have a right to request the correction or deletion of this data. If you have given your consent to data processing, you can revoke this consent at any time for the future. Furthermore, you have the right to request the restriction of the processing of your personal data under certain circumstances. You also have a right to lodge a complaint with the competent supervisory authority.",
-            "text2": "Wenn Sie eine Einwilligung zur Datenverarbeitung erteilt haben, können Sie diese Einwilligung jederzeit für die Zukunft widerrufen.",
-            "text1": "Sie haben jederzeit das Recht, unentgeltlich Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten zu erhalten. Sie haben außerdem ein Recht, die Berichtigung oder Löschung dieser Daten zu verlangen.",
-            "text3": "Außerdem haben Sie das Recht, unter bestimmten Umständen die Einschränkung der Verarbeitung Ihrer personenbezogenen Daten zu verlangen.",
-            "text4": "Des Weiteren steht Ihnen ein Beschwerderecht bei der zuständigen Aufsichtsbehörde zu.",
-            "text5": "Hierzu sowie zu weiteren Fragen zum Thema Datenschutz können Sie sich jederzeit an uns wenden."
-          }
-        }
-      },
-      "2": {
-        "title": "2. Hosting",
-        "provider": {
-          "text1": "Wir hosten die Inhalte unserer Website bei folgendem Anbieter:",
-          "name": "All-Inkl",
-          "text2": "Anbieter ist die ALL-INKL.COM - Neue Medien Münnich, Inh. René Münnich, Hauptstraße 68, 02742 Friedersdorf (nachfolgend All-Inkl). Details entnehmen Sie der Datenschutzerklärung von All-Inkl:",
-          "link": "https://all-inkl.com/datenschutzinformationen/",
-          "text3": "Die Verwendung von All-Inkl erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Wir haben ein berechtigtes Interesse an einer möglichst zuverlässigen Darstellung unserer Website. Sofern eine entsprechende Einwilligung abgefragt wurde, erfolgt die Verarbeitung ausschließlich auf Grundlage von Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG, soweit die Einwilligung die Speicherung von Cookies oder den Zugriff auf Informationen im Endgerät des Nutzers (z. B. Device-Fingerprinting) im Sinne des TDDDG umfasst. Die Einwilligung ist jederzeit widerrufbar."
-        }
-      },
-
-      "3": {
-        "title": "3. Allgemeine Hinweise und Pflichtinformationen",
-        "privacy": {
-          "title": "Datenschutz",
-          "text1": "Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend den gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung.",
-          "text2": "Wenn Sie diese Website benutzen, werden verschiedene personenbezogene Daten erhoben. Personenbezogene Daten sind Daten, mit denen Sie persönlich identifiziert werden können. Diese Datenschutzerklärung erläutert, welche Daten wir erheben und wofür wir sie nutzen. Sie erläutert auch, wie und zu welchem Zweck das geschieht.",
-          "text3": "Wir weisen darauf hin, dass die Datenübertragung im Internet (z. B. bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich."
-        },
-        "responsible": {
-          "title": "Hinweis zur verantwortlichen Stelle",
-          "text1": "Die verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist:",
-          "address": "Normann Blum\nEduard-Lucas-Str. 59\n45131 Essen",
-          "contact": "Telefon: +49 176 55730283\nE-Mail: kontakt@normann-blum.de",
-          "text2": "Verantwortliche Stelle ist die natürliche oder juristische Person, die allein oder gemeinsam mit anderen über die Zwecke und Mittel der Verarbeitung von personenbezogenen Daten (z. B. Namen, E-Mail-Adressen o. Ä.) entscheidet."
-        },
-        "storage_duration": {
-          "title": "Speicherdauer",
-          "text": "Soweit innerhalb dieser Datenschutzerklärung keine speziellere Speicherdauer genannt wurde, verbleiben Ihre personenbezogenen Daten bei uns, bis der Zweck für die Datenverarbeitung entfällt. Wenn Sie ein berechtigtes Löschersuchen geltend machen oder eine Einwilligung zur Datenverarbeitung widerrufen, werden Ihre Daten gelöscht, sofern wir keine anderen rechtlich zulässigen Gründe für die Speicherung Ihrer personenbezogenen Daten haben (z. B. steuer- oder handelsrechtliche Aufbewahrungsfristen); im letztgenannten Fall erfolgt die Löschung nach Fortfall dieser Gründe."
-        },
-        "legal_basis": {
-          "title": "Allgemeine Hinweise zu den Rechtsgrundlagen der Datenverarbeitung auf dieser Website",
-          "text": "Sofern Sie in die Datenverarbeitung eingewilligt haben, verarbeiten wir Ihre personenbezogenen Daten auf Grundlage von Art. 6 Abs. 1 lit. a DSGVO bzw. Art. 9 Abs. 2 lit. a DSGVO, sofern besondere Datenkategorien nach Art. 9 Abs. 1 DSGVO verarbeitet werden. Im Falle einer ausdrücklichen Einwilligung in die Übertragung personenbezogener Daten in Drittstaaten erfolgt die Datenverarbeitung außerdem auf Grundlage von Art. 49 Abs. 1 lit. a DSGVO. Sofern Sie in die Speicherung von Cookies oder in den Zugriff auf Informationen in Ihr Endgerät (z. B. via Device-Fingerprinting) eingewilligt haben, erfolgt die Datenverarbeitung zusätzlich auf Grundlage von § 25 Abs. 1 TDDDG. Die Einwilligung ist jederzeit widerrufbar. Sind Ihre Daten zur Vertragserfüllung oder zur Durchführung vorvertraglicher Maßnahmen erforderlich, verarbeiten wir Ihre Daten auf Grundlage des Art. 6 Abs. 1 lit. b DSGVO. Des Weiteren verarbeiten wir Ihre Daten, sofern diese zur Erfüllung einer rechtlichen Verpflichtung erforderlich sind auf Grundlage von Art. 6 Abs. 1 lit. c DSGVO. Die Datenverarbeitung kann ferner auf Grundlage unseres berechtigten Interesses nach Art. 6 Abs. 1 lit. f DSGVO erfolgen. Über die jeweils im Einzelfall einschlägigen Rechtsgrundlagen wird in den folgenden Absätzen dieser Datenschutzerklärung informiert."
-        },
-        "recipients": {
-          "title": "Empfänger von personenbezogenen Daten",
-          "text": "Im Rahmen unserer Geschäftstätigkeit arbeiten wir mit verschiedenen externen Stellen zusammen. Dabei ist teilweise auch eine Übermittlung von personenbezogenen Daten an diese externen Stellen erforderlich. Wir geben personenbezogene Daten nur dann an externe Stellen weiter, wenn dies im Rahmen einer Vertragserfüllung erforderlich ist, wenn wir gesetzlich hierzu verpflichtet sind (z. B. Weitergabe von Daten an Steuerbehörden), wenn wir ein berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO an der Weitergabe haben oder wenn eine sonstige Rechtsgrundlage die Datenweitergabe erlaubt. Beim Einsatz von Auftragsverarbeitern geben wir personenbezogene Daten unserer Kunden nur auf Grundlage eines gültigen Vertrags über Auftragsverarbeitung weiter. Im Falle einer gemeinsamen Verarbeitung wird ein Vertrag über gemeinsame Verarbeitung geschlossen."
-        }
-      },
-      "4": {
-        "title": "4. Datenerfassung auf dieser Website",
-        "contact_form": {
-          "title": "Kontaktformular",
-          "text1": "Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.",
-          "text2": "Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit der Erfüllung eines Vertrags zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist. In allen übrigen Fällen beruht die Verarbeitung auf unserem berechtigten Interesse an der effektiven Bearbeitung der an uns gerichteten Anfragen (Art. 6 Abs. 1 lit. f DSGVO) oder auf Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) sofern diese abgefragt wurde; die Einwilligung ist jederzeit widerrufbar.",
-          "text3": "Die von Ihnen im Kontaktformular eingegebenen Daten verbleiben bei uns, bis Sie uns zur Löschung auffordern, Ihre Einwilligung zur Speicherung widerrufen oder der Zweck für die Datenspeicherung entfällt (z. B. nach abgeschlossener Bearbeitung Ihrer Anfrage). Zwingende gesetzliche Bestimmungen – insbesondere Aufbewahrungsfristen – bleiben unberührt."
-        },
-        "email_phone": {
-          "title": "Anfrage per E-Mail, Telefon oder Telefax",
-          "text1": "Wenn Sie uns per E-Mail, Telefon oder Telefax kontaktieren, wird Ihre Anfrage inklusive aller daraus hervorgehenden personenbezogenen Daten (Name, Anfrage) zum Zwecke der Bearbeitung Ihres Anliegens bei uns gespeichert und verarbeitet. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.",
-          "text2": "Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit der Erfüllung eines Vertrags zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist. In allen übrigen Fällen beruht die Verarbeitung auf unserem berechtigten Interesse an der effektiven Bearbeitung der an uns gerichteten Anfragen (Art. 6 Abs. 1 lit. f DSGVO) oder auf Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) sofern diese abgefragt wurde; die Einwilligung ist jederzeit widerrufbar.",
-          "text3": "Die von Ihnen an uns per Kontaktanfragen übersandten Daten verbleiben bei uns, bis Sie uns zur Löschung auffordern, Ihre Einwilligung zur Speicherung widerrufen oder der Zweck für die Datenspeicherung entfällt (z. B. nach abgeschlossener Bearbeitung Ihres Anliegens). Zwingende gesetzliche Bestimmungen – insbesondere gesetzliche Aufbewahrungsfristen – bleiben unberührt."
-        }
-      }
+    "updated": "Stand: Dezember 2026",
+    "summary": {
+      "title": "Das Wichtigste in Kürze",
+      "text1": "Diese Website ist mein persönliches Portfolio. Sie setzt keine Cookies, wertet Ihr Verhalten nicht aus und zeigt keine Werbung. Schriften und Bilder liegen auf demselben Server wie die Website. Beim Aufruf werden deshalb keine Inhalte von anderen Anbietern geladen.",
+      "text2": "Personenbezogene Daten fallen nur an, wenn Sie die Website aufrufen oder mir schreiben."
+    },
+    "controller": {
+      "title": "Verantwortlicher",
+      "text": "Verantwortlich für die Datenverarbeitung auf dieser Website ist:",
+      "email": "E-Mail:"
+    },
+    "hosting": {
+      "title": "Hosting und Server-Logfiles",
+      "text1": "Die Website liegt auf Servern von ALL-INKL.COM – Neue Medien Münnich, Inhaber René Münnich, Hauptstraße 68, 02742 Friedersdorf. Auch meine E-Mails laufen über diesen Anbieter.",
+      "text2": "Beim Aufruf übermittelt Ihr Browser automatisch technische Daten, die der Server in Logfiles speichern kann: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, zuvor besuchte Seite sowie Browser und Betriebssystem.",
+      "text3": "Diese Daten sind nötig, um die Website auszuliefern sowie Störungen und Angriffe zu erkennen. Darin liegt mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO). Ich führe sie nicht mit anderen Daten zusammen. Logfiles werden nur so lange aufbewahrt, wie es für den sicheren Betrieb erforderlich ist.",
+      "text4": "Mehr dazu steht in den",
+      "link": "Datenschutzhinweisen von All-Inkl"
+    },
+    "contact": {
+      "title": "Kontaktformular und E-Mail",
+      "text1": "Wenn Sie das Kontaktformular absenden, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht. Die Angaben werden verschlüsselt übertragen und mir als E-Mail zugestellt. Ich verwende sie nur, um Ihre Anfrage zu bearbeiten. Außer meinem Hosting-Anbieter, über den die E-Mails laufen, erhält sie niemand.",
+      "text2": "Rechtsgrundlage ist Ihre Einwilligung, die Sie vor dem Absenden erteilen (Art. 6 Abs. 1 lit. a DSGVO). Sie können sie jederzeit mit einer E-Mail an mich widerrufen. Die Verarbeitung bis zum Widerruf bleibt rechtmäßig.",
+      "text3": "Wenn Sie mir direkt eine E-Mail schreiben, verarbeite ich Ihre Angaben ebenfalls, um Ihre Anfrage zu bearbeiten. Rechtsgrundlage ist dann mein berechtigtes Interesse, Anfragen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Geht es um einen Vertrag oder dessen Vorbereitung, ist es Art. 6 Abs. 1 lit. b DSGVO.",
+      "text4": "Sie sind nicht verpflichtet, mir Daten zu geben. Ohne Ihre Angaben kann ich Ihnen aber nicht antworten. Ich lösche sie, sobald Ihre Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen."
+    },
+    "language": {
+      "title": "Gespeicherte Sprachauswahl",
+      "text": "Wenn Sie eine Sprache auswählen, merkt sich Ihr Browser diese Einstellung in seinem lokalen Speicher (localStorage), damit die Website beim nächsten Besuch in dieser Sprache erscheint. Die Einstellung wird nicht an mich übertragen und bleibt gespeichert, bis Sie die Websitedaten in Ihrem Browser löschen. Eine Einwilligung ist dafür nicht nötig, weil Sie diese Funktion selbst auslösen (§ 25 Abs. 2 Nr. 2 TDDDG)."
+    },
+    "rights": {
+      "title": "Ihre Rechte",
+      "text1": "Sie haben im Rahmen der gesetzlichen Voraussetzungen das Recht auf:",
+      "items": [
+        "Auskunft über Ihre gespeicherten Daten (Art. 15 DSGVO)",
+        "Berichtigung falscher Daten (Art. 16 DSGVO)",
+        "Löschung (Art. 17 DSGVO)",
+        "Einschränkung der Verarbeitung (Art. 18 DSGVO)",
+        "Datenübertragbarkeit (Art. 20 DSGVO)",
+        "Widerruf einer Einwilligung für die Zukunft (Art. 7 Abs. 3 DSGVO)"
+      ],
+      "text2": "Eine E-Mail an mich genügt. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für mich zuständig ist die",
+      "link": "Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen"
+    },
+    "objection": {
+      "title": "Ihr Widerspruchsrecht",
+      "text": "Soweit ich Daten auf Grundlage meines berechtigten Interesses verarbeite (Art. 6 Abs. 1 lit. f DSGVO), können Sie dem jederzeit aus Gründen widersprechen, die sich aus Ihrer besonderen Situation ergeben (Art. 21 DSGVO). Ich verarbeite die Daten dann nicht mehr, es sei denn, es gibt zwingende schutzwürdige Gründe dafür oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen."
     }
   }
 }

@@ -47,3 +47,10 @@ speckit
 
 # Generated TypeDoc output (npm run docs)
 /docs
+
+# Playwright output
+/test-results
+/playwright-report
+
+# Local instructions for Claude Code
+/CLAUDE.md

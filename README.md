@@ -1,27 +1,49 @@
 # Portfolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.11.
+Personal portfolio of Normann Blum, frontend developer from Essen, Germany.
 
-## Development server
+**Live:** [normann-blum.de](https://normann-blum.de)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## About
 
-## Code scaffolding
+A one-page portfolio in the style of a notebook, with a dot grid that reacts to the mouse and a contact form on a spiral notepad. It works on screens from 320px wide, with mouse, touch and keyboard, in German and English.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+**Built with:** Angular 21 (standalone components, signals), TypeScript, SCSS, ngx-translate, Playwright, Karma and Jasmine
 
-## Build
+## Getting started
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Requires Node.js 22 or newer.
 
-## Running unit tests
+```bash
+npm install
+npm start          # http://localhost:4200
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Commands
 
-## Running end-to-end tests
+| Command | Purpose |
+| --- | --- |
+| `npm start` | Development server |
+| `npm run build` | Production build in `dist/portfolio/browser` |
+| `npm test` | Unit tests |
+| `npm run e2e` | Build and browser tests in Chromium and WebKit |
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+The browser tests need their browsers once: `npx playwright install chromium webkit`. They load the build from disk and block all external requests, so they never send a real mail.
 
-## Further help
+## Structure
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+| Folder | Content |
+| --- | --- |
+| `src/app/main-content` | Sections of the homepage |
+| `src/app/shared` | Header, footer, legal pages, dot grid, scroll directive |
+| `src/styles` | Variables, mixins and fonts |
+| `src/assets/i18n` | Texts in German and English |
+| `e2e` | Browser tests |
+
+## Contact form
+
+The form sends its data to `src/app/sendMail.php`. This file is not part of the build and is uploaded to the server separately. The server only accepts requests from the live site, so sending does not work locally.
+
+## Icons
+
+Most skill icons come from [Simple Icons](https://simpleicons.org) (CC0). The logos are trademarks of their owners.

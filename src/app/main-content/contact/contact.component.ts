@@ -1,122 +1,85 @@
-import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import {
-  TranslatePipe,
-  TranslateDirective,
-  TranslateService,
-} from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { firstValueFrom } from 'rxjs';
+
+const MAIL_ENDPOINT = 'https://normann-blum.de/sendMail.php';
+
+/** Stops waiting for the server after this time, in milliseconds. */
+const SEND_TIMEOUT = 20_000;
+
+const EMPTY_FORM = {
+  name: '',
+  email: '',
+  message: '',
+  privacy: false,
+  /** Honeypot field. It is hidden from people, so only bots fill it in. */
+  website: '',
+};
+
+type SendStatus = 'idle' | 'sending' | 'success' | 'error';
 
 /**
- * The `ContactComponent` is a standalone Angular component that provides a contact form.
- *
- * Users can fill out their name, email, and message. The form submission is sent to an external mail endpoint.
- * The component also supports language switching via `@ngx-translate/core`.
+ * `ContactComponent` displays the contact form and sends it to the mail endpoint.
  */
 @Component({
     selector: 'app-contact',
-    imports: [FormsModule, RouterLink, CommonModule, TranslatePipe],
+    imports: [FormsModule, RouterLink, TranslatePipe],
     templateUrl: './contact.component.html',
     styleUrl: './contact.component.scss'
 })
 export class ContactComponent {
-  /**
-   * Injected instance of Angular's `HttpClient` for sending HTTP requests.
-   */
-  http = inject(HttpClient);
+  private http = inject(HttpClient);
+
+  protected contactData = { ...EMPTY_FORM };
+
+  protected readonly status = signal<SendStatus>('idle');
 
   /**
-   * Creates an instance of `ContactComponent`.
+   * Sends the form. If something is missing, it shows all errors and moves the
+   * focus to the first field that needs attention.
    *
-   * @param translate The translation service used for language switching.
+   * @param form The Angular form with the validation state.
+   * @param formElement The form in the page.
    */
-  constructor(public translate: TranslateService) {}
+  protected async onSubmit(form: NgForm, formElement: HTMLFormElement) {
+    if (this.status() === 'sending') return;
 
-  /**
-   * Switches the application's active language.
-   *
-   * @param language Language key (e.g., `'en'`, `'de'`) to switch to.
-   */
-  changeLanguage(language: string) {
-    this.translate.use(language);
+    if (form.invalid) {
+      form.control.markAllAsTouched();
+      formElement.querySelector<HTMLElement>('.ng-invalid')?.focus();
+      return;
+    }
+
+    this.status.set('sending');
+    try {
+      await this.send();
+      form.resetForm({ ...EMPTY_FORM });
+      this.status.set('success');
+    } catch (error) {
+      console.error(error);
+      this.status.set('error');
+    }
+  }
+
+  /** Hides an old success or error message as soon as the visitor types again. */
+  protected clearStatus() {
+    if (this.status() !== 'sending') this.status.set('idle');
   }
 
   /**
-   * Model for the contact form data.
+   * `text/plain` keeps the request a "simple" CORS request without a preflight.
+   * The endpoint answers with plain text.
    */
-  contactData = {
-    name: '',
-    email: '',
-    message: '',
-    privacy: false,
-    /** Honeypot field. It is hidden from people, so only bots fill it in. */
-    website: '',
-  };
-
-  /**
-   * Controls visibility of the success message after form submission.
-   */
-  showSuccessMessage = false;
-
-  /**
-   * Configuration for the HTTP POST request to send the contact form.
-   */
-  post = {
-    /**
-     * The endpoint URL where the form data is sent.
-     */
-    endPoint: 'https://normann-blum.de/sendMail.php',
-
-    /**
-     * Function to serialize the payload into a string.
-     *
-     * @param payload The contact form data.
-     * @returns Serialized JSON string of the payload.
-     */
-    body: (payload: any) => JSON.stringify(payload),
-
-    /**
-     * HTTP options. `text/plain` keeps the request a "simple" CORS request
-     * without a preflight; the endpoint answers with plain text.
-     */
-    options: {
-      headers: { 'Content-Type': 'text/plain' },
-      responseType: 'text' as const,
-    },
-  };
-
-  /**
-   * Handles form submission.
-   *
-   * Sends the contact form data to the configured mail endpoint and shows a
-   * success message if the request succeeds.
-   *
-   * @param ngForm Reference to the Angular `NgForm` object.
-   */
-  onSubmit(ngForm: NgForm) {
-    if (ngForm.submitted && ngForm.form.valid) {
-      this.http
-        .post(
-          this.post.endPoint,
-          this.post.body(this.contactData),
-          this.post.options
-        )
-        .subscribe({
-          next: (response) => {
-            this.showSuccessMessage = true;
-
-            setTimeout(() => {
-              this.showSuccessMessage = false;
-            }, 3000);
-
-            ngForm.resetForm();
-          },
-          error: (error) => {
-            console.error(error);
-          },
-        });
-    }
+  private send() {
+    return firstValueFrom(
+      this.http.post(MAIL_ENDPOINT, JSON.stringify(this.contactData), {
+        headers: { 'Content-Type': 'text/plain' },
+        responseType: 'text',
+        timeout: SEND_TIMEOUT,
+      })
+    );
   }
 }

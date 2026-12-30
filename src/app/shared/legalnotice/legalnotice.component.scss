@@ -1,20 +1,28 @@
 @use "./../../../styles/index" as *;
 
 .legalnotice {
-  @include dFlex($fd: column);
-  text-align: center;
-  min-height: 85vh;
-  max-width: 1440px;
-  margin: 0 auto;
+  @include legalText;
+  width: calc(100% - 2rem);
+  max-width: 44rem;
+  margin: 4rem auto 6rem;
+  padding: 3rem;
+  border: 4px solid #000;
+
+  @media (max-width: $bp-tablet) {
+    margin-block: 2rem 4rem;
+    padding: 2rem 1.25rem;
+  }
 }
 
 h1 {
-  font-size: clamp(2rem, 10vw, 5rem);
-  color: $primary-hl-color;
+  font-size: clamp(1.5rem, 7vw, 3.25rem);
+  margin-bottom: 1.5rem;
 }
 
 h2 {
-  font-size: clamp(1.5rem, 10vw, 2.5rem);
-  margin-top: 4rem;
-  color: $primary-hl-color;
+  margin-top: 2rem;
+}
+
+p + p {
+  margin-top: 1rem;
 }

@@ -1,14 +1,15 @@
 import { Component } from '@angular/core';
-import {
-  TranslatePipe,
-  TranslateDirective,
-  TranslateService,
-} from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
+
+/** What a colleague says. `text` is a translation key. */
+interface Reference {
+  name: string;
+  position: string;
+  text: string;
+}
 
 /**
  * `ReferencesComponent` displays a list of references or testimonials.
- *
- * It supports language switching via `@ngx-translate/core`.
  */
 @Component({
     selector: 'app-references',
@@ -17,26 +18,7 @@ import {
     styleUrl: './references.component.scss'
 })
 export class ReferencesComponent {
-  /**
-   * Creates an instance of `ReferencesComponent`.
-   *
-   * @param translate The translation service used to switch languages.
-   */
-  constructor(public translate: TranslateService) {}
-
-  /**
-   * Switches the application's active language.
-   *
-   * @param language The language key to use (e.g. 'en', 'de').
-   */
-  changeLanguage(language: string) {
-    this.translate.use(language);
-  }
-
-  /**
-   * List of reference entries, each containing a name, position, and a translation key for the text.
-   */
-  referenceList = [
+  protected readonly referenceList: readonly Reference[] = [
     {
       name: 'Marco Gollmer',
       position: 'Team Partner',

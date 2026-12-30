@@ -1,33 +1,23 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './shared/header/header.component';
 import { FooterComponent } from './shared/footer/footer.component';
-import {
-  TranslateService,
-  TranslatePipe,
-  TranslateDirective,
-} from '@ngx-translate/core';
+import { DotGridComponent } from './shared/dot-grid/dot-grid.component';
+import { LanguageService } from './shared/language/language.service';
 
 @Component({
     selector: 'app-root',
     imports: [
-        CommonModule,
         RouterOutlet,
         HeaderComponent,
         FooterComponent,
-        // TranslatePipe,
-        // TranslateDirective,
+        DotGridComponent,
     ],
     templateUrl: './app.component.html',
     styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  title = 'portfolio';
-
-  constructor(private translate: TranslateService) {
-    this.translate.addLangs(['de', 'en']);
-    this.translate.setDefaultLang('de');
-    this.translate.use('de');
+  constructor() {
+    inject(LanguageService).init();
   }
 }
