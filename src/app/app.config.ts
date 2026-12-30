@@ -1,5 +1,5 @@
 import { ApplicationConfig } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, TitleStrategy } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideTranslateService, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
@@ -10,10 +10,12 @@ const httpLoaderFactory: (http: HttpClient) => TranslateHttpLoader = (
 ) => new TranslateHttpLoader(http, '../assets/i18n/', '.json');
 
 import { routes } from './app.routes';
+import { TranslatedTitleStrategy } from './shared/language/translated-title-strategy';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
+    { provide: TitleStrategy, useExisting: TranslatedTitleStrategy },
     provideHttpClient(),
     provideTranslateService({
       loader: {

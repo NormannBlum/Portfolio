@@ -78,3 +78,17 @@ test('language choice survives a reload and updates the document', async ({ page
   await expect(description).toHaveAttribute('content', /frontend developer/);
   await expect(page.locator('#about-me-section h2')).toHaveText('About me');
 });
+
+test('every page has its own title in the current language', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle('Normann Blum');
+
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Impressum' }).click();
+  await expect(page).toHaveTitle('Impressum | Normann Blum');
+
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await expect(page).toHaveTitle('Imprint | Normann Blum');
+
+  await page.goto('/policy');
+  await expect(page).toHaveTitle('Privacy Policy | Normann Blum');
+});
