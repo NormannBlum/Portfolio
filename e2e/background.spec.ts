@@ -84,6 +84,16 @@ test('there is no mouse effect with reduced motion', async ({ page }) => {
 });
 
 test('dots keep glowing for a moment after the mouse has moved on', async ({ page }) => {
+  // Stops every copy halfway, so the result does not depend on the speed of the test.
+  await page.addInitScript(() => {
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (...args) {
+      const animation = animate.apply(this, args);
+      animation.pause();
+      animation.currentTime = Number(animation.effect!.getComputedTiming().duration) / 2;
+      return animation;
+    };
+  });
   await page.goto('/');
   await page.mouse.move(200, 300);
   await page.mouse.move(210, 300);
@@ -99,5 +109,8 @@ test('dots keep glowing for a moment after the mouse has moved on', async ({ pag
     );
   // At least one copy is still visible near the old position, then all are gone.
   expect((await copies()).some(({ left, opacity }) => left < 0 && opacity > 0)).toBe(true);
-  await expect.poll(async () => (await copies()).every(({ opacity }) => opacity === 0)).toBe(true);
+  await page
+    .locator('.glow:not(:last-child)')
+    .evaluateAll((all) => all.forEach((copy) => copy.getAnimations().forEach((a) => a.finish())));
+  expect((await copies()).every(({ opacity }) => opacity === 0)).toBe(true);
 });
