@@ -109,8 +109,6 @@ test('homepage has no horizontal overflow', async ({ page }) => {
   await page.goto('/');
 
   for (const size of SIZES) {
-    // The portfolio section is still too wide here, see step 5 of the rework.
-    if (size.width < 360) continue;
     await page.setViewportSize(size);
     expect.soft(await horizontalOverflow(page), `${size.width}px`).toBeLessThanOrEqual(0);
   }
