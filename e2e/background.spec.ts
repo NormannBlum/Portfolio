@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 
-const DOT_SPACING = 100;
+const DOT_SPACING = 140;
 
 /** The element at the pointer. The others are fading copies of it. */
 const glow = (page: Page) => page.locator('.glow').last();

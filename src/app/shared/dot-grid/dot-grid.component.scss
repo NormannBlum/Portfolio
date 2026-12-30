@@ -10,7 +10,7 @@
 }
 
 .glow {
-  --radius: #{$dot-spacing * 3};
+  --radius: #{$dot-spacing * 2.5};
 
   @include dotGrid($primary-hl-color);
   position: absolute;
