@@ -97,33 +97,70 @@ h1 {
 }
 
 .scroll-down-arrow {
-  height: 160px;
-  overflow: hidden;
+  width: 54px;
 
-  @include lowLandscape {
-    height: 100px;
+  @media (max-width: $bp-tablet) {
+    width: 44px;
   }
 
-  // The image has wide transparent edges. This shows only the arrow itself.
-  img {
-    display: block;
-    width: 54px;
-    height: 100%;
-    object-fit: none;
-    object-position: 50% 100%;
-    animation: arrow-down-slide 2s linear infinite;
-
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-    }
+  @include lowLandscape {
+    width: 44px;
   }
 }
 
-@keyframes arrow-down-slide {
-  from {
-    transform: translateY(-110%);
+.arrow-line,
+.arrow-head {
+  fill: none;
+  stroke: black;
+  stroke-width: 4;
+  stroke-dasharray: 1;
+}
+
+// Both keyframes have to share their duration, because the head waits for the line.
+.arrow-line {
+  animation: arrow-line-draw 3.2s $ease-in-out infinite;
+}
+
+.arrow-head {
+  animation: arrow-head-draw 3.2s $ease-in-out infinite;
+}
+
+.arrow-line,
+.arrow-head {
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
-  to {
-    transform: translateY(110%);
+}
+
+// The line is drawn downwards and also disappears downwards. The dash pattern
+// repeats every 2 units, so 3 and 1 are hidden and 2 is fully drawn. Values below
+// 0 would be easier to read, but Safari has had problems with them.
+@keyframes arrow-line-draw {
+  0% {
+    stroke-dashoffset: 3;
+  }
+  28%,
+  62% {
+    stroke-dashoffset: 2;
+  }
+  88%,
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+
+// The head opens from the tip and closes again towards it.
+@keyframes arrow-head-draw {
+  0%,
+  24% {
+    stroke-dashoffset: 1;
+  }
+  40%,
+  72% {
+    stroke-dashoffset: 0;
+  }
+  92%,
+  100% {
+    stroke-dashoffset: 1;
   }
 }
