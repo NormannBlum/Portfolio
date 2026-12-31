@@ -20,20 +20,27 @@
           <span>{{ "about-me.info.remote" | translate }}</span>
         </div>
       </div>
-      <a
-        href="#contact-section"
-        (click)="scrollToSection($event, 'contact-section')"
-        class="about-me-button"
-      >
-        {{ "about-me.info.message" | translate }}
-      </a>
     </div>
 
-    <div class="about-me-image">
+    <div
+      class="about-me-image"
+      appScrollReveal
+      [revealOnce]="false"
+      [revealThreshold]="0"
+      revealMargin="-20% 0px -45% 0px"
+    >
       <img
         src="../../../assets/img/portrait.jpg"
         [alt]="'about-me.portrait' | translate"
       />
     </div>
+
+    <a
+      href="#contact-section"
+      (click)="scrollToSection($event, 'contact-section')"
+      class="about-me-button"
+    >
+      {{ "about-me.info.message" | translate }}
+    </a>
   </div>
 </section>

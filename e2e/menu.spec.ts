@@ -80,7 +80,11 @@ test.describe('with reduced motion', () => {
 
   test('nothing moves on its own and scrolling jumps', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.scroll-down img')).toHaveCSS('animation-name', 'none');
+    for (const path of await page.locator('.scroll-down path').all()) {
+      await expect(path).toHaveCSS('animation-name', 'none');
+      // The whole arrow is visible: one dash as long as the path.
+      await expect(path).toHaveCSS('stroke-dashoffset', '0px');
+    }
     await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
   });
 });

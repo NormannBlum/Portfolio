@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ScrollRevealDirective } from '../../shared/scroll-reveal/scroll-reveal.directive';
 import { scrollToSection } from '../../shared/scroll-to-section';
 
 /**
@@ -7,7 +8,7 @@ import { scrollToSection } from '../../shared/scroll-to-section';
  */
 @Component({
     selector: 'app-aboutme',
-    imports: [TranslatePipe],
+    imports: [ScrollRevealDirective, TranslatePipe],
     templateUrl: './aboutme.component.html',
     styleUrl: './aboutme.component.scss'
 })
