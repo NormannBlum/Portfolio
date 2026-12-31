@@ -1,5 +1,16 @@
 @use "./../../../styles/index" as *;
 
+$photo-size: 450px;
+$frame-shift: 10px;
+
+/// Moves the black frame out from behind the photo.
+@mixin showFrame {
+  &::after {
+    opacity: 1;
+    transform: translate($frame-shift, $frame-shift);
+  }
+}
+
 .about-me {
   max-width: 1400px;
   margin: 0 auto;
@@ -23,33 +34,30 @@
   }
 
   .about-me-content {
-    @include dFlex($ai: flex-start, $jc: space-between, $fd: row);
-    display: flex;
+    // The photo stands next to the text and the button, which follows it in the
+    // HTML. On small screens, everything is stacked in that order.
+    display: grid;
+    grid-template:
+      "text photo" auto
+      "button photo" 1fr / minmax(0, 50%) auto;
     justify-content: space-between;
-    position: relative;
-    gap: 2rem;
+    align-items: start;
+    column-gap: 2rem;
 
-    @media (max-width: 1024px) {
-      flex-direction: column;
-      align-items: center;
-    }
+    @media (max-width: $bp-desktop) {
+      --stacked-width: min(100% - #{2 * $frame-shift}, #{$photo-size});
 
-    @media (max-width: 768px) {
-      align-items: center;
+      grid-template: "text" "photo" "button" / minmax(0, 1fr);
+      row-gap: 2rem;
     }
   }
 
   .about-me-text {
-    flex: 1;
+    grid-area: text;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    max-width: 50%;
     font-size: clamp(20px, 3vw, 22px);
-
-    @media (max-width: 1024px) {
-      max-width: 100%;
-    }
   }
 
   .about-me-details {
@@ -75,58 +83,86 @@
 
   .about-me-button {
     @include dFlex();
-    align-self: center;
-    width: fit-content;
-    margin-top: 2rem;
+    grid-area: button;
+    justify-self: center;
+    margin-top: 3.5rem;
     padding: 1rem 3rem;
     font-family: "Overpass";
-    border: 4px solid #000;
-    transition: all 0.3s ease;
+    border: 4px solid black;
     font-size: clamp(20px, 3vw, 22px);
+    touch-action: manipulation;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 
-    &:hover {
-      transform: scaleX(1.1);
-      color: #000000;
-      box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.24);
+    @media (max-width: $bp-desktop) {
+      width: var(--stacked-width);
+      // The frame of the photo reaches into the gap.
+      margin-top: $frame-shift;
+      padding-inline: 1rem;
+      font-weight: 600;
+      color: $main-bg-color;
+      background-color: black;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        transform: scaleX(1.1);
+        box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.24);
+      }
+    }
+
+    @media (hover: none) {
+      transition-duration: 0.15s;
+
+      &:active {
+        transform: scale(0.97);
+      }
     }
   }
+
   .about-me-image {
+    grid-area: photo;
+    justify-self: center;
     position: relative;
-    display: flex;
-    justify-content: center;
+    width: $photo-size;
+
+    @media (max-width: $bp-desktop) {
+      width: var(--stacked-width);
+    }
 
     > img {
-      height: 450px;
-      width: 450px;
       display: block;
-
-      @media (max-width: 576px) {
-        height: 350px;
-        width: 350px;
-      }
-
-      @media (max-width: 480px) {
-        height: 250px;
-        width: 250px;
-      }
+      width: 100%;
+      // Reserves the space before the image has loaded, so the page does not jump.
+      aspect-ratio: 1;
     }
 
     &::after {
       content: "";
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 4px solid #000;
+      inset: 0;
+      border: 4px solid black;
       box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
-      transform: translate(10px, 10px);
       opacity: 0;
-      transition: all 0.3s ease;
+      transition: transform 0.3s ease, opacity 0.3s ease;
     }
 
-    &:hover::after {
-      opacity: 1;
+    // With a mouse, the frame appears on hover.
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        @include showFrame;
+      }
+    }
+
+    // Without one, it slowly comes and goes while the photo is in the middle of the
+    // screen, like the projects. See `revealMargin` in the template.
+    @media not all and (hover: hover) and (pointer: fine) {
+      &::after {
+        transition: transform 0.8s $ease-out, opacity 0.8s ease;
+      }
+
+      &.is-visible {
+        @include showFrame;
+      }
     }
   }
 }
