@@ -108,3 +108,17 @@ test('the pages set no cookies and load nothing from other providers', async ({ 
   expect([...hosts]).toEqual([new URL(page.url()).host]);
   expect(await context.cookies()).toEqual([]);
 });
+
+for (const path of ['/', '/policy', '/legalnotice']) {
+  test(`all email links on ${path} go to the contact address`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('main h1')).toBeVisible();
+
+    const links = await page
+      .locator('a[href^="mailto:"]')
+      .evaluateAll((all) => all.map((link) => link.getAttribute('href')));
+
+    expect(links.length).toBeGreaterThan(0);
+    expect(new Set(links)).toEqual(new Set(['mailto:kontakt@normann-blum.de']));
+  });
+}
